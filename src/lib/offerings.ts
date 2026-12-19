@@ -3,6 +3,7 @@ import type { Locale } from './site';
 export type Offering = {
 	id: string;
 	title: Record<Locale, string>;
+	titleParts: Record<Locale, readonly string[]>;
 	body: Record<Locale, string>;
 };
 
@@ -13,6 +14,10 @@ export const OFFERINGS: readonly Offering[] = [
 		title: {
 			ja: 'コーポレートサイト・LP制作と計測・検索基盤の実装',
 			en: 'Corporate sites, landing pages, measurement, and search foundations',
+		},
+		titleParts: {
+			ja: ['コーポレートサイト・LP制作', '計測・検索基盤の実装'],
+			en: ['Corporate sites and landing pages', 'measurement and search foundations'],
 		},
 		body: {
 			ja: 'レスポンシブ設計に加え、公式LINEへの相談導線・基本設定やメールでの問い合わせ導線を設計します。Google Search Console・GA4・構造化データなど、検索エンジンとAIに正しく伝わる土台づくりと計測設計まで対応します。',
@@ -25,6 +30,10 @@ export const OFFERINGS: readonly Offering[] = [
 			ja: '要件定義からの高速MVP・業務Webアプリ開発',
 			en: 'Fast MVPs and business web apps from requirements',
 		},
+		titleParts: {
+			ja: ['要件定義からの高速MVP', '業務Webアプリ開発'],
+			en: ['Fast MVPs from requirements', 'business web app development'],
+		},
 		body: {
 			ja: 'Vercel や Cloudflare などを使い、画面案だけでなく、実際に触れる動くWebモックで上流の認識を早めにすり合わせます。',
 			en: 'Using platforms such as Vercel and Cloudflare, I align early with a working web mock you can actually click through, not only static screens.',
@@ -35,6 +44,10 @@ export const OFFERINGS: readonly Offering[] = [
 		title: {
 			ja: '利益・ビジネスインパクト視点での機能取捨選択',
 			en: 'Feature selection based on business impact',
+		},
+		titleParts: {
+			ja: ['利益・ビジネスインパクト視点', '機能の取捨選択'],
+			en: ['Feature selection based on', 'business impact'],
 		},
 		body: {
 			ja: '「今やる／後回し／やらない」を整理し、目的に効かない機能の作り込みを防ぎます。',
@@ -47,6 +60,10 @@ export const OFFERINGS: readonly Offering[] = [
 			ja: 'プロジェクト推進・組織マネジメント・社内ICT／セキュリティガバナンス',
 			en: 'Project delivery, team management, and internal ICT / security governance',
 		},
+		titleParts: {
+			ja: ['プロジェクト推進・組織マネジメント', '社内ICT／セキュリティガバナンス'],
+			en: ['Project delivery and team management', 'internal ICT and security governance'],
+		},
 		body: {
 			ja: '開発チームの運営に加え、IT資産・権限管理・セキュリティ統制の実務経験を、進行と品質の土台として活かします。',
 			en: 'I bring hands-on experience running development teams and managing IT assets, access, and security controls.',
@@ -57,6 +74,7 @@ export const OFFERINGS: readonly Offering[] = [
 export type CaseStudy = {
 	id: 'recruit' | 'resale' | 'lp' | 'ict';
 	title: Record<Locale, string>;
+	titleParts: Record<Locale, readonly string[]>;
 	problem: Record<Locale, string>;
 	role: Record<Locale, string>;
 	outcome: Record<Locale, string>;
@@ -70,6 +88,10 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
 		title: {
 			ja: '人材採用・マッチングプラットフォームの開発・プロダクト推進',
 			en: 'Development and product delivery for a hiring and matching platform',
+		},
+		titleParts: {
+			ja: ['人材採用・マッチング', 'プラットフォームの開発・プロダクト推進'],
+			en: ['Hiring and matching platform', 'development and product delivery'],
 		},
 		problem: {
 			ja: '求職者と求人の情報が分かれ、選考の進み具合を関係者が同じ目線で追いにくい状態。',
@@ -94,6 +116,10 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
 			ja: 'チケット二次流通・リセール業務の管理システム設計・開発・保守',
 			en: 'Design, development, and maintenance of a ticket resale operations system',
 		},
+		titleParts: {
+			ja: ['チケット二次流通・リセール業務', '管理システムの設計・開発・保守'],
+			en: ['Ticket resale operations', 'system design, development, and maintenance'],
+		},
 		problem: {
 			ja: '出品、在庫、精算の状況が担当者ごとに分散し、確認と引き継ぎに手間がかかる状態。',
 			en: 'Listing, inventory, and settlement status were split across people, which slowed checks and handovers.',
@@ -116,6 +142,10 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
 		title: {
 			ja: 'コーポレートサイト・LP制作と計測・LINE相談導線の設計',
 			en: 'Corporate site and landing page production, measurement, and LINE inquiry flow',
+		},
+		titleParts: {
+			ja: ['コーポレートサイト・LP制作', '計測・LINE相談導線の設計'],
+			en: ['Corporate site and landing pages', 'measurement and LINE inquiry flow'],
 		},
 		problem: {
 			ja: 'サイトを公開しても、問い合わせまでの導線と、検索・計測の土台が揃っていない状態。',
@@ -140,6 +170,10 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
 			ja: '社内ICT管理・セキュリティガバナンス・開発組織運営',
 			en: 'Internal ICT management, security governance, and development operations',
 		},
+		titleParts: {
+			ja: ['社内ICT管理・セキュリティガバナンス', '開発組織運営'],
+			en: ['Internal ICT and security governance', 'development operations'],
+		},
 		problem: {
 			ja: 'IT資産や権限の所在が台帳と運用で揃っておらず、開発組織の進行も属人化しやすい状態。',
 			en: 'IT assets and access were not aligned in ledgers and operations, and delivery depended too much on individuals.',
@@ -153,8 +187,8 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
 			en: 'Established a ledger of who can use what, plus a repeatable flow from request to access change.',
 		},
 		mockLabel: {
-			ja: 'IT資産・権限管理台帳と運用フローの操作イメージ',
-			en: 'Interactive preview of IT asset, access ledger, and operating flow',
+			ja: '開発組織運営・セキュリティ・社内ICT基盤の推進図',
+			en: 'Interactive map of development operations, security, and internal ICT',
 		},
 	},
 ];

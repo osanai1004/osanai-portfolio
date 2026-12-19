@@ -1,0 +1,219 @@
+---
+import type { Locale } from '../lib/site';
+import { useTranslations } from '../lib/i18n/ui';
+import Phrases from './Phrases.astro';
+import { splitLeadPhrases } from '../lib/phrases';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const domains = [
+	{
+		id: 'web',
+		index: '01',
+		title: t('map.web.title'),
+		titleParts: locale === 'ja' ? ['Web制作・LP'] : ['Web production', 'and landing pages'],
+		scope: t('map.web.scope'),
+		approach: t('map.web.approach'),
+		href: '#services',
+		cta: t('map.web.cta'),
+	},
+	{
+		id: 'app',
+		index: '02',
+		title: t('map.app.title'),
+		titleParts: locale === 'ja' ? ['業務Webアプリ開発'] : ['Business web', 'app development'],
+		scope: t('map.app.scope'),
+		approach: t('map.app.approach'),
+		href: '#works',
+		cta: t('map.app.cta'),
+	},
+	{
+		id: 'proto',
+		index: '03',
+		title: t('map.proto.title'),
+		titleParts:
+			locale === 'ja' ? ['動く試作品からの', '要件整理'] : ['Requirements from', 'a working prototype'],
+		scope: t('map.proto.scope'),
+		approach: t('map.proto.approach'),
+		href: '#process',
+		cta: t('map.proto.cta'),
+	},
+	{
+		id: 'gov',
+		index: '04',
+		title: t('map.gov.title'),
+		titleParts:
+			locale === 'ja' ? ['開発組織・', '社内ICTガバナンス'] : ['Development org', 'and internal ICT'],
+		scope: t('map.gov.scope'),
+		approach: t('map.gov.approach'),
+		href: '#cases',
+		cta: t('map.gov.cta'),
+	},
+] as const;
+---
+
+<figure class="map" data-switch aria-label={t('map.label')}>
+	<div class="map-head">
+		<p class="map-kicker">{t('map.kicker')}</p>
+		<p class="map-title">
+			<Phrases parts={locale === 'ja' ? ['支援領域マップ'] : ['Support domain map']} />
+		</p>
+		<p class="map-lead body-sm"><Phrases parts={splitLeadPhrases(t('map.lead'))} /></p>
+	</div>
+
+	<div class="map-grid" role="tablist" aria-label={t('map.label')}>
+		{
+			domains.map((domain, index) => (
+				<button
+					class:list={['map-node', index === 0 && 'is-active']}
+					type="button"
+					role="tab"
+					data-switch-to={domain.id}
+					aria-selected={index === 0 ? 'true' : 'false'}
+					aria-pressed={index === 0 ? 'true' : 'false'}
+				>
+					<span class="map-index">{domain.index}</span>
+					<span class="map-node-title">
+						<Phrases parts={domain.titleParts} stack />
+					</span>
+				</button>
+			))
+		}
+	</div>
+
+	{
+		domains.map((domain, index) => (
+			<div class="map-detail" data-switch-panel={domain.id} hidden={index !== 0}>
+				<p class="map-detail-title">
+					<Phrases parts={domain.titleParts} stack />
+				</p>
+				<p class="map-detail-kicker">{t('map.scope')}</p>
+				<p class="body-sm"><Phrases parts={splitLeadPhrases(domain.scope)} /></p>
+				<p class="map-detail-kicker">{t('map.approach')}</p>
+				<p class="body-sm"><Phrases parts={splitLeadPhrases(domain.approach)} /></p>
+				<a class="map-jump" href={domain.href}>{domain.cta}</a>
+			</div>
+		))
+	}
+</figure>
+
+<style>
+	.map {
+		border: 1px solid var(--color-hairline);
+		background: var(--color-surface-1);
+		padding: var(--space-md);
+	}
+
+	.map-kicker {
+		color: var(--color-primary);
+		font-size: var(--text-caption-size);
+		font-weight: 700;
+		letter-spacing: 0.08em;
+	}
+
+	.map-title {
+		margin-top: var(--space-xxs);
+		font-size: var(--text-card-title-size);
+		font-weight: 700;
+		line-height: 1.5;
+	}
+
+	.map-lead {
+		margin-top: var(--space-xs);
+		color: var(--color-ink-muted);
+	}
+
+	.map-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--space-sm);
+		margin-top: var(--space-md);
+	}
+
+	.map-node {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--space-xs);
+		min-height: 92px;
+		padding: var(--space-sm);
+		border: 1px solid var(--color-hairline);
+		background: var(--color-canvas);
+		text-align: left;
+	}
+
+	.map-node:hover,
+	.map-node.is-active {
+		border-color: var(--color-primary);
+	}
+
+	.map-node.is-active {
+		background: var(--color-surface-2);
+	}
+
+	.map-index {
+		color: var(--color-primary);
+		font-size: var(--text-caption-size);
+		font-weight: 700;
+		letter-spacing: 0.08em;
+	}
+
+	.map-node-title {
+		font-size: var(--text-body-sm-size);
+		font-weight: 700;
+		line-height: 1.5;
+	}
+
+	.map-detail {
+		margin-top: var(--space-md);
+		padding: var(--space-md);
+		border: 1px solid var(--color-hairline);
+		background: var(--color-canvas);
+	}
+
+	.map-detail-title {
+		font-weight: 700;
+		line-height: 1.5;
+	}
+
+	.map-detail-kicker {
+		margin-top: var(--space-sm);
+		color: var(--color-primary);
+		font-size: var(--text-caption-size);
+		font-weight: 700;
+	}
+
+	.map-detail .body-sm {
+		margin-top: var(--space-xxs);
+		color: var(--color-ink-muted);
+	}
+
+	.map-jump {
+		display: inline-flex;
+		margin-top: var(--space-md);
+		color: var(--color-primary);
+		font-size: var(--text-body-sm-size);
+		font-weight: 700;
+		border-bottom: 1px solid var(--color-primary);
+	}
+
+	.map-jump:hover {
+		color: var(--color-primary-hover);
+		border-bottom-color: var(--color-primary-hover);
+	}
+
+	@media (max-width: 520px) {
+		.map-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.map-node {
+			min-height: 0;
+		}
+	}
+</style>

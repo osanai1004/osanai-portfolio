@@ -30,6 +30,7 @@ body {
 	color: var(--color-ink);
 	background-color: var(--color-canvas);
 	min-height: 100dvh;
+	word-break: auto-phrase;
 }
 
 img,
@@ -81,11 +82,25 @@ ol {
 }
 
 /* ---- Typography utilities ---- */
+.phrase {
+	display: inline-block;
+	max-width: 100%;
+}
+
+.phrase-stack {
+	display: block;
+}
+
+.phrase-sep {
+	display: inline;
+}
+
 .display-lg {
 	font-size: var(--text-display-lg-size);
 	font-weight: 700;
 	line-height: 1.4;
 	letter-spacing: var(--text-display-lg-tracking);
+	text-wrap: balance;
 }
 
 .display-md {
@@ -93,6 +108,7 @@ ol {
 	font-weight: 700;
 	line-height: 1.45;
 	letter-spacing: var(--text-display-md-tracking);
+	text-wrap: balance;
 }
 
 .headline {
@@ -100,6 +116,7 @@ ol {
 	font-weight: 700;
 	line-height: 1.5;
 	letter-spacing: var(--text-headline-tracking);
+	text-wrap: balance;
 }
 
 .card-title {
@@ -107,16 +124,19 @@ ol {
 	font-weight: 700;
 	line-height: 1.5;
 	letter-spacing: var(--text-card-title-tracking);
+	text-wrap: balance;
 }
 
 .body-lg {
 	font-size: var(--text-body-lg-size);
 	line-height: 1.8;
+	text-wrap: pretty;
 }
 
 .body-sm {
 	font-size: var(--text-body-sm-size);
 	line-height: 1.7;
+	text-wrap: pretty;
 }
 
 .caption {

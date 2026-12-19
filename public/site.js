@@ -93,6 +93,24 @@
 		});
 	});
 
+	document.querySelectorAll('[data-switch]').forEach(function (root) {
+		var buttons = Array.prototype.slice.call(root.querySelectorAll('[data-switch-to]'));
+		var panels = Array.prototype.slice.call(root.querySelectorAll('[data-switch-panel]'));
+		buttons.forEach(function (button) {
+			button.addEventListener('click', function () {
+				buttons.forEach(function (item) {
+					var on = item === button;
+					item.classList.toggle('is-active', on);
+					item.setAttribute('aria-pressed', on ? 'true' : 'false');
+					item.setAttribute('aria-selected', on ? 'true' : 'false');
+				});
+				panels.forEach(function (panel) {
+					panel.hidden = panel.dataset.switchPanel !== button.dataset.switchTo;
+				});
+			});
+		});
+	});
+
 	document.querySelectorAll('[data-flow-root]').forEach(function (root) {
 		var buttons = Array.prototype.slice.call(root.querySelectorAll('[data-flow]'));
 		var panels = Array.prototype.slice.call(root.querySelectorAll('[data-flow-panel]'));

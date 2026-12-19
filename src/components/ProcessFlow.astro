@@ -2,6 +2,8 @@
 import type { Locale } from '../lib/site';
 import { useTranslations } from '../lib/i18n/ui';
 import { PROCESS_FLOWS, type ProcessFlowStep } from '../lib/offerings';
+import Phrases from './Phrases.astro';
+import { splitLeadPhrases } from '../lib/phrases';
 
 interface Props {
 	locale: Locale;
@@ -9,6 +11,15 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
+
+function titleParts(title: string): string[] {
+	if (locale !== 'ja' || !title.includes('・')) return [title];
+	const parts: string[] = [];
+	title.split('・').forEach((part, index, all) => {
+		parts.push(index < all.length - 1 ? `${part}・` : part);
+	});
+	return parts;
+}
 
 const icons: Record<ProcessFlowStep['icon'], string> = {
 	chat: 'M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H9l-4 3.5V6.5Z',
@@ -41,9 +52,9 @@ const icons: Record<ProcessFlowStep['icon'], string> = {
 							</span>
 						</div>
 						<div class="flow-body">
-							<h3 class="card-title">{step.title[locale]}</h3>
-							<p class="body-sm flow-todo"><strong>{t('process.do')}</strong> {step.todo[locale]}</p>
-							<p class="body-sm flow-check"><strong>{t('process.check')}</strong> {step.check[locale]}</p>
+							<h3 class="card-title"><Phrases parts={titleParts(step.title[locale])} /></h3>
+							<p class="body-sm flow-todo"><strong>{t('process.do')}</strong> <Phrases parts={splitLeadPhrases(step.todo[locale])} /></p>
+							<p class="body-sm flow-check"><strong>{t('process.check')}</strong> <Phrases parts={splitLeadPhrases(step.check[locale])} /></p>
 						</div>
 					</li>
 				))}

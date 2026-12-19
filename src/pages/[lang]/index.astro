@@ -2,14 +2,16 @@
 import Base from '../../layouts/Base.astro';
 import Section from '../../components/Section.astro';
 import PersonName from '../../components/PersonName.astro';
-import MockOps from '../../components/MockOps.astro';
+import ServiceMap from '../../components/ServiceMap.astro';
 import CaseMock from '../../components/CaseMock.astro';
 import TechIcon from '../../components/TechIcon.astro';
 import ProcessFlow from '../../components/ProcessFlow.astro';
+import Phrases from '../../components/Phrases.astro';
 import { LOCALES, SITE, type Locale } from '../../lib/site';
 import { useTranslations } from '../../lib/i18n/ui';
-import { CAREER, TECH_GROUPS } from '../../lib/profile';
+import { CAREER, STRENGTHS, TECH_GROUPS } from '../../lib/profile';
 import { CASE_STUDIES, OFFERINGS } from '../../lib/offerings';
+import { splitLeadPhrases } from '../../lib/phrases';
 
 export function getStaticPaths() {
 	return LOCALES.map((lang) => ({ params: { lang } }));
@@ -26,11 +28,32 @@ const t = useTranslations(locale);
 				<p class="eyebrow">{t('hero.eyebrow')}</p>
 				<p class="hero-name"><PersonName locale={locale} variant="hero" /></p>
 				<h1 class="display-lg hero-title">
-					{t('hero.title.line1')}<br />
-					{t('hero.title.line2')}<br />
-					{t('hero.title.line3')}
+					<span class="phrase">{t('hero.title.line1')}</span>
+					<span class="phrase">{t('hero.title.line2')}</span>
+					<span class="phrase">{t('hero.title.line3')}</span>
 				</h1>
-				<p class="body-lg hero-lead">{t('hero.lead')}</p>
+				<p class="body-lg hero-lead">
+					<Phrases
+						parts={
+							locale === 'ja'
+								? [
+										'事業会社にて',
+										'開発組織のリード・',
+										'プロダクト推進・',
+										'社内ICT統括を担当しながら、',
+										'個人でもWeb制作・',
+										'業務アプリ開発を受託しています。',
+										'要件を伺い、',
+										'実際に触れるWebの試作品で',
+										'認識を合わせてから、',
+										'コーポレートサイト・LPから',
+										'業務Webアプリまで',
+										'一貫して対応します。',
+									]
+								: splitLeadPhrases(t('hero.lead'))
+						}
+					/>
+				</p>
 				<div class="hero-actions">
 					<a class="button-primary" href={SITE.lineUrl} rel="noopener noreferrer" target="_blank">
 						{t('hero.cta.line')}
@@ -38,23 +61,29 @@ const t = useTranslations(locale);
 					<a class="button-secondary" href="#works">{t('hero.cta.works')}</a>
 				</div>
 			</div>
-			<div class="hero-mock">
-				<MockOps locale={locale} />
+			<div class="hero-map">
+				<ServiceMap locale={locale} />
 			</div>
 		</div>
 	</section>
 
 	<div class="reveal">
 	<Section id="services" eyebrow={t('services.eyebrow')} title={t('services.title')}>
-		<p class="section-lead body-lg">{t('services.lead')}</p>
+		<p class="section-lead body-lg">
+			<Phrases parts={splitLeadPhrases(t('services.lead'))} />
+		</p>
 		<ol class="service-list">
 			{
 				OFFERINGS.map((item, index) => (
 					<li class="service-item">
 						<p class="service-index caption">{String(index + 1).padStart(2, '0')}</p>
 						<div>
-							<h3 class="card-title">{item.title[locale]}</h3>
-							<p class="body-sm service-body">{item.body[locale]}</p>
+							<h3 class="card-title">
+								<Phrases parts={item.titleParts[locale]} stack />
+							</h3>
+							<p class="body-sm service-body">
+								<Phrases parts={splitLeadPhrases(item.body[locale])} />
+							</p>
 						</div>
 					</li>
 				))
@@ -64,26 +93,43 @@ const t = useTranslations(locale);
 	</div>
 
 	<div class="reveal">
-	<Section id="works" eyebrow={t('works.eyebrow')} title={t('works.title')} muted>
-		<p class="section-lead body-lg">{t('works.lead')}</p>
+	<Section
+		id="works"
+		aliasId="cases"
+		eyebrow={t('works.eyebrow')}
+		title={t('works.title')}
+		titleParts={locale === 'ja' ? ['実績・対応事例'] : ['Selected work']}
+		muted
+	>
+		<p class="section-lead body-lg">
+			<Phrases parts={splitLeadPhrases(t('works.lead'))} />
+		</p>
 		<div class="case-list">
 			{
 				CASE_STUDIES.map((study) => (
-					<article class="case-item">
+					<article class="case-item" id={study.id === 'ict' ? 'case-ict' : undefined}>
 						<div class="case-copy">
-							<h3 class="headline">{study.title[locale]}</h3>
+							<h3 class="headline">
+								<Phrases parts={study.titleParts[locale]} stack />
+							</h3>
 							<dl class="case-points">
 								<div>
 									<dt class="caption">{t('works.problem')}</dt>
-									<dd class="body-sm">{study.problem[locale]}</dd>
+									<dd class="body-sm">
+										<Phrases parts={splitLeadPhrases(study.problem[locale])} />
+									</dd>
 								</div>
 								<div>
 									<dt class="caption">{t('works.role')}</dt>
-									<dd class="body-sm">{study.role[locale]}</dd>
+									<dd class="body-sm">
+										<Phrases parts={splitLeadPhrases(study.role[locale])} />
+									</dd>
 								</div>
 								<div>
 									<dt class="caption">{t('works.outcome')}</dt>
-									<dd class="body-sm">{study.outcome[locale]}</dd>
+									<dd class="body-sm">
+										<Phrases parts={splitLeadPhrases(study.outcome[locale])} />
+									</dd>
 								</div>
 							</dl>
 						</div>
@@ -99,33 +145,110 @@ const t = useTranslations(locale);
 
 	<div class="reveal">
 	<Section id="process" eyebrow={t('process.eyebrow')} title={t('process.title')}>
-		<p class="section-lead body-lg">{t('process.lead')}</p>
+		<p class="section-lead body-lg">
+			<Phrases parts={splitLeadPhrases(t('process.lead'))} />
+		</p>
 		<ProcessFlow locale={locale} />
 	</Section>
 	</div>
 
 	<div class="reveal">
-	<Section id="profile" eyebrow={t('profile.eyebrow')} title={t('profile.title')} muted>
-		<p class="section-lead body-lg">{t('profile.lead')}</p>
-		<ol class="career-list">
-			{
-				CAREER.map((item) => (
-					<li class="career-item">
-						<p class="caption career-period">{item.period[locale]}</p>
-						<div>
-							<h3 class="card-title">{item.title[locale]}</h3>
-							<p class="body-sm career-desc">{item.desc[locale]}</p>
-						</div>
-					</li>
-				))
-			}
-		</ol>
+	<Section
+		id="profile"
+		eyebrow={t('profile.eyebrow')}
+		title={t('profile.title')}
+		titleParts={locale === 'ja' ? ['プロフィール・経歴'] : ['Profile and background']}
+		muted
+	>
+		<p class="section-lead body-lg">
+			<Phrases parts={splitLeadPhrases(t('profile.lead'))} />
+		</p>
+		<div class="profile-layout">
+			<figure class="profile-visual">
+				<img
+					src="/images/profile-character.png"
+					alt={t('profile.imageAlt')}
+					width="640"
+					height="640"
+				/>
+			</figure>
+			<div class="profile-body">
+				<p class="caption profile-kicker">{t('profile.stance')}</p>
+				<p class="body-sm profile-stance">
+					<Phrases
+						parts={
+							locale === 'ja'
+								? [
+										'事業会社にて',
+										'開発組織のリード・',
+										'プロダクト推進・',
+										'社内ICT統括を担当しながら、',
+										'個人でもWeb制作・',
+										'業務アプリ開発を受託しています。',
+									]
+								: splitLeadPhrases(t('profile.stanceBody'))
+						}
+					/>
+				</p>
+
+				<p class="caption profile-kicker">{t('profile.career')}</p>
+				<ol class="career-list">
+					{
+						CAREER.map((item) => (
+							<li class="career-item">
+								<p class="caption career-period">{item.period[locale]}</p>
+								<div>
+									<h3 class="card-title">
+										<Phrases parts={item.titleParts[locale]} sep="・" />
+									</h3>
+									<p class="body-sm career-desc">
+										<Phrases parts={splitLeadPhrases(item.desc[locale])} />
+									</p>
+								</div>
+							</li>
+						))
+					}
+				</ol>
+
+				<p class="caption profile-kicker">{t('profile.strengths')}</p>
+				<ul class="strength-list">
+					{
+						STRENGTHS.map((item, index) => (
+							<li class="strength-item">
+								<p class="service-index caption">{String(index + 1).padStart(2, '0')}</p>
+								<div>
+									<h3 class="card-title">
+										<Phrases parts={item.titleParts[locale]} />
+									</h3>
+									<p class="body-sm career-desc">
+										<Phrases parts={splitLeadPhrases(item.body[locale])} />
+									</p>
+								</div>
+							</li>
+						))
+					}
+				</ul>
+
+				<div class="profile-actions">
+					<a class="profile-link body-sm" href={SITE.githubUrl} rel="noopener noreferrer" target="_blank">
+						<TechIcon id="github" />
+						<span>{t('profile.github')}</span>
+					</a>
+					<a class="profile-link body-sm" href={SITE.lineUrl} rel="noopener noreferrer" target="_blank">
+						<TechIcon id="line" />
+						<span>{t('profile.line')}</span>
+					</a>
+				</div>
+			</div>
+		</div>
 	</Section>
 	</div>
 
 	<div class="reveal">
 	<Section id="tech" eyebrow={t('tech.eyebrow')} title={t('tech.title')}>
-		<p class="section-lead body-lg">{t('tech.lead')}</p>
+		<p class="section-lead body-lg">
+			<Phrases parts={splitLeadPhrases(t('tech.lead'))} />
+		</p>
 		<div class="tech-groups">
 			{
 				TECH_GROUPS.map((group) => (
@@ -156,6 +279,12 @@ const t = useTranslations(locale);
 									<span>{group.pair[1].label[locale]}</span>
 								</li>
 							)}
+							{group.afterPair?.map((item) => (
+								<li class="tech-item body-sm">
+									<span class="tech-badge"><TechIcon id={item.id} /></span>
+									<span>{item.label[locale]}</span>
+								</li>
+							))}
 						</ul>
 					</section>
 				))
@@ -167,15 +296,21 @@ const t = useTranslations(locale);
 	<section class="contact reveal" id="contact">
 		<div class="container">
 			<p class="eyebrow">{t('contact.eyebrow')}</p>
-			<h2 class="display-md contact-title">{t('contact.title')}</h2>
-			<p class="body-lg contact-body">{t('contact.body')}</p>
+			<h2 class="display-md contact-title">
+				<Phrases parts={locale === 'ja' ? ['ご相談・お問い合わせ'] : ['Consultation']} />
+			</h2>
+			<p class="body-lg contact-body">
+				<Phrases parts={splitLeadPhrases(t('contact.body'))} />
+			</p>
 			<div class="contact-actions">
 				<a class="button-primary" href={SITE.lineUrl} rel="noopener noreferrer" target="_blank">
 					{t('contact.line')}
 				</a>
 				<a class="button-secondary" href={`mailto:${SITE.email}`}>{t('contact.email')}</a>
 			</div>
-			<p class="body-sm contact-note">{t('contact.note')}</p>
+			<p class="body-sm contact-note">
+				<Phrases parts={splitLeadPhrases(t('contact.note'))} />
+			</p>
 		</div>
 	</section>
 </Base>
@@ -199,6 +334,9 @@ const t = useTranslations(locale);
 	}
 
 	.hero-title {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
 		margin-top: var(--space-md);
 		max-width: 16em;
 	}
@@ -226,7 +364,8 @@ const t = useTranslations(locale);
 		border-top: 1px solid var(--color-hairline);
 	}
 
-	.service-item {
+	.service-item,
+	.strength-item {
 		display: grid;
 		grid-template-columns: 48px 1fr;
 		gap: var(--space-md);
@@ -234,15 +373,13 @@ const t = useTranslations(locale);
 		border-bottom: 1px solid var(--color-hairline);
 	}
 
-	.service-index,
-	.process-index {
+	.service-index {
 		color: var(--color-primary);
 		font-weight: 700;
 		letter-spacing: 0.08em;
 	}
 
 	.service-body,
-	.process-body,
 	.career-desc {
 		margin-top: var(--space-xs);
 		color: var(--color-ink-muted);
@@ -279,22 +416,42 @@ const t = useTranslations(locale);
 		color: var(--color-ink-muted);
 	}
 
-	.process-list {
+	.profile-layout {
 		display: grid;
-		grid-template-columns: 1fr;
-		border-top: 1px solid var(--color-hairline);
+		grid-template-columns: minmax(240px, 0.85fr) 1.15fr;
+		gap: var(--space-xxl);
+		align-items: start;
 	}
 
-	.process-item {
-		display: grid;
-		grid-template-columns: 48px 180px 1fr;
-		gap: var(--space-md);
-		align-items: baseline;
-		padding-block: var(--space-lg);
-		border-bottom: 1px solid var(--color-hairline);
+	.profile-visual {
+		border: 1px solid var(--color-hairline);
+		background: var(--color-canvas);
 	}
 
-	.career-list {
+	.profile-visual img {
+		width: 100%;
+		height: auto;
+	}
+
+	.profile-kicker {
+		margin-top: var(--space-lg);
+		color: var(--color-primary);
+		font-weight: 700;
+		letter-spacing: 0.08em;
+	}
+
+	.profile-kicker:first-child {
+		margin-top: 0;
+	}
+
+	.profile-stance {
+		margin-top: var(--space-xs);
+		color: var(--color-ink-muted);
+	}
+
+	.career-list,
+	.strength-list {
+		margin-top: var(--space-sm);
 		border-top: 1px solid var(--color-hairline);
 	}
 
@@ -302,13 +459,33 @@ const t = useTranslations(locale);
 		display: grid;
 		grid-template-columns: 88px 1fr;
 		gap: var(--space-md);
-		padding-block: var(--space-lg);
+		padding-block: var(--space-md);
 		border-bottom: 1px solid var(--color-hairline);
 	}
 
 	.career-period {
 		color: var(--color-ink-muted);
 		font-weight: 700;
+	}
+
+	.profile-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-md);
+		margin-top: var(--space-lg);
+	}
+
+	.profile-link {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-xs);
+		color: var(--color-ink-muted);
+		border-bottom: 1px solid transparent;
+	}
+
+	.profile-link:hover {
+		color: var(--color-ink);
+		border-bottom-color: var(--color-primary);
 	}
 
 	.tech-groups {
@@ -403,18 +580,14 @@ const t = useTranslations(locale);
 	@media (max-width: 900px) {
 		.hero-inner,
 		.case-item,
-		.process-item,
 		.career-item,
+		.profile-layout,
 		.tech-list {
 			grid-template-columns: 1fr;
 		}
 
 		.tech-list {
 			grid-template-columns: repeat(2, 1fr);
-		}
-
-		.process-item {
-			gap: var(--space-xs);
 		}
 	}
 
@@ -424,6 +597,10 @@ const t = useTranslations(locale);
 		}
 
 		.hero-inner {
+			gap: var(--space-xl);
+		}
+
+		.profile-layout {
 			gap: var(--space-xl);
 		}
 	}

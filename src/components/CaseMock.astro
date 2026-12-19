@@ -2,6 +2,7 @@
 import type { Locale } from '../lib/site';
 import { useTranslations } from '../lib/i18n/ui';
 import type { CaseStudy } from '../lib/offerings';
+import GovernanceDiagram from './GovernanceDiagram.astro';
 
 interface Props {
 	locale: Locale;
@@ -16,11 +17,13 @@ const title =
 		? t('mock.recruit.title')
 		: study.id === 'resale'
 			? t('mock.resale.title')
-			: study.id === 'lp'
-				? t('mock.lp.title')
-				: t('mock.ict.title');
+			: t('mock.lp.title');
 ---
 
+{
+	study.id === 'ict' ? (
+		<GovernanceDiagram locale={locale} label={study.mockLabel[locale]} />
+	) : (
 <figure class="mock" data-mock={study.id} aria-label={study.mockLabel[locale]}>
 	<div class="mock-chrome">
 		<div class="mock-dots" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -185,30 +188,6 @@ const title =
 		)
 	}
 
-	{
-		study.id === 'ict' && (
-			<div class="mock-main">
-				<div class="mock-kpis">
-					<div class="mock-kpi"><div class="mock-kpi-top"><span>{t('mock.ict.kpi.assets')}</span><span class="mock-delta">+4</span></div><strong>64</strong></div>
-					<div class="mock-kpi"><div class="mock-kpi-top"><span>{t('mock.ict.kpi.saas')}</span><span class="mock-delta">+1</span></div><strong>18</strong></div>
-					<div class="mock-kpi"><div class="mock-kpi-top"><span>{t('mock.ict.kpi.audit')}</span><span class="mock-delta">-2</span></div><strong>3</strong></div>
-				</div>
-				<div class="mock-panel">
-					<div class="mock-filters">
-						<button class="mock-filter is-active" type="button" data-filter="all" aria-pressed="true">{t('mock.filter.all')}</button>
-						<button class="mock-filter" type="button" data-filter="done" aria-pressed="false">{t('mock.ict.status.ok')}</button>
-						<button class="mock-filter" type="button" data-filter="wait" aria-pressed="false">{t('mock.ict.status.wait')}</button>
-						<button class="mock-filter" type="button" data-filter="open" aria-pressed="false">{t('mock.ict.status.review')}</button>
-					</div>
-					<div class="mock-list">
-						<div class="mock-row" data-status="done"><span class="mock-avatar">A</span><div><p class="mock-row-title">{t('mock.ict.row1')}</p><p class="mock-row-sub">{t('mock.ict.user1')} / {t('mock.ict.access1')}</p></div><span class="mock-status mock-status-done">{t('mock.ict.status.ok')}</span><span class="mock-num">OK</span></div>
-						<div class="mock-row" data-status="wait"><span class="mock-avatar">B</span><div><p class="mock-row-title">{t('mock.ict.row2')}</p><p class="mock-row-sub">{t('mock.ict.user2')} / {t('mock.ict.access2')}</p></div><span class="mock-status mock-status-wait">{t('mock.ict.status.wait')}</span><span class="mock-num">--</span></div>
-						<div class="mock-row" data-status="open"><span class="mock-avatar">C</span><div><p class="mock-row-title">{t('mock.ict.row3')}</p><p class="mock-row-sub">{t('mock.ict.user1')} / {t('mock.ict.access2')}</p></div><span class="mock-status mock-status-open">{t('mock.ict.status.review')}</span><span class="mock-num">!</span></div>
-						<div class="mock-row" data-status="done"><span class="mock-avatar">D</span><div><p class="mock-row-title">{t('mock.ict.row4')}</p><p class="mock-row-sub">{t('mock.ict.user2')} / {t('mock.ict.access1')}</p></div><span class="mock-status mock-status-teal">{t('mock.ict.status.ok')}</span><span class="mock-num">OK</span></div>
-					</div>
-				</div>
-				<p class="mock-flow">{t('mock.ict.flow')}</p>
-			</div>
-		)
-	}
 </figure>
+	)
+}

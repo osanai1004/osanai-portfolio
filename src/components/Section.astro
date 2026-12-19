@@ -1,18 +1,26 @@
 ---
+import Phrases from './Phrases.astro';
+
 interface Props {
 	id: string;
+	aliasId?: string;
 	eyebrow: string;
 	title: string;
+	titleParts?: readonly string[];
 	muted?: boolean;
 }
 
-const { id, eyebrow, title, muted = false } = Astro.props;
+const { id, aliasId, eyebrow, title, titleParts, muted = false } = Astro.props;
+const parts = titleParts ?? [title];
 ---
 
 <section class:list={['section', muted && 'section-muted']} id={id}>
+	{aliasId && <span class="anchor-alias" id={aliasId}></span>}
 	<div class="container section-inner">
 		<p class="eyebrow">{eyebrow}</p>
-		<h2 class="display-md section-title">{title}</h2>
+		<h2 class="display-md section-title">
+			<Phrases parts={parts} />
+		</h2>
 		<slot />
 	</div>
 </section>
@@ -25,6 +33,11 @@ const { id, eyebrow, title, muted = false } = Astro.props;
 
 	.section-muted {
 		background-color: var(--color-surface-1);
+	}
+
+	.anchor-alias {
+		display: block;
+		height: 0;
 	}
 
 	.section-title {

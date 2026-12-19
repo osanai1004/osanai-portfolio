@@ -1,0 +1,213 @@
+---
+import type { Locale } from '../lib/site';
+import { useTranslations } from '../lib/i18n/ui';
+import Phrases from './Phrases.astro';
+import { splitLeadPhrases } from '../lib/phrases';
+
+interface Props {
+	locale: Locale;
+	label: string;
+}
+
+const { locale, label } = Astro.props;
+const t = useTranslations(locale);
+
+const pillars = [
+	{
+		id: 'org',
+		index: '01',
+		titleParts: locale === 'ja' ? ['開発組織運営'] : ['Development', 'operations'],
+		items: [t('gov.org.item1'), t('gov.org.item2'), t('gov.org.item3')],
+		body: t('gov.org.body'),
+	},
+	{
+		id: 'sec',
+		index: '02',
+		titleParts:
+			locale === 'ja' ? ['セキュリティ・', '権限ガバナンス'] : ['Security and', 'access governance'],
+		items: [t('gov.sec.item1'), t('gov.sec.item2'), t('gov.sec.item3')],
+		body: t('gov.sec.body'),
+	},
+	{
+		id: 'ict',
+		index: '03',
+		titleParts: locale === 'ja' ? ['社内ICT基盤'] : ['Internal ICT', 'foundation'],
+		items: [t('gov.ict.item1'), t('gov.ict.item2'), t('gov.ict.item3')],
+		body: t('gov.ict.body'),
+	},
+] as const;
+
+const flow = [t('gov.flow.1'), t('gov.flow.2'), t('gov.flow.3'), t('gov.flow.4')];
+---
+
+<figure class="gov" data-switch aria-label={label}>
+	<div class="gov-head">
+		<p class="gov-kicker">{t('gov.kicker')}</p>
+		<p class="gov-title">
+			<Phrases parts={locale === 'ja' ? ['3本柱の推進図'] : ['Three-pillar operating map']} />
+		</p>
+	</div>
+
+	<div class="gov-pillars" role="tablist" aria-label={label}>
+		{
+			pillars.map((pillar, index) => (
+				<button
+					class:list={['gov-pillar', index === 0 && 'is-active']}
+					type="button"
+					role="tab"
+					data-switch-to={pillar.id}
+					aria-selected={index === 0 ? 'true' : 'false'}
+					aria-pressed={index === 0 ? 'true' : 'false'}
+				>
+					<span class="gov-index">{pillar.index}</span>
+					<span class="gov-pillar-title">
+						<Phrases parts={pillar.titleParts} stack />
+					</span>
+				</button>
+			))
+		}
+	</div>
+
+	{
+		pillars.map((pillar, index) => (
+			<div class="gov-detail" data-switch-panel={pillar.id} hidden={index !== 0}>
+				<p class="gov-detail-title">
+					<Phrases parts={pillar.titleParts} stack />
+				</p>
+				<ul class="gov-items">
+					{pillar.items.map((item) => (
+						<li>{item}</li>
+					))}
+				</ul>
+				<p class="body-sm gov-body"><Phrases parts={splitLeadPhrases(pillar.body)} /></p>
+			</div>
+		))
+	}
+
+	<ol class="gov-flow">
+		{
+			flow.map((step, index) => (
+				<li>
+					<span class="gov-flow-index">{String(index + 1).padStart(2, '0')}</span>
+					<span>{step}</span>
+				</li>
+			))
+		}
+	</ol>
+</figure>
+
+<style>
+	.gov {
+		border: 1px solid var(--color-hairline);
+		background: var(--color-surface-1);
+		padding: var(--space-md);
+	}
+
+	.gov-kicker {
+		color: var(--color-primary);
+		font-size: var(--text-caption-size);
+		font-weight: 700;
+		letter-spacing: 0.08em;
+	}
+
+	.gov-title {
+		margin-top: var(--space-xxs);
+		font-size: var(--text-body-size);
+		font-weight: 700;
+	}
+
+	.gov-pillars {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: var(--space-xs);
+		margin-top: var(--space-md);
+	}
+
+	.gov-pillar {
+		display: grid;
+		grid-template-columns: 36px 1fr;
+		gap: var(--space-sm);
+		align-items: center;
+		min-height: 52px;
+		padding: var(--space-sm);
+		border: 1px solid var(--color-hairline);
+		background: var(--color-canvas);
+		text-align: left;
+	}
+
+	.gov-pillar:hover,
+	.gov-pillar.is-active {
+		border-color: var(--color-primary);
+	}
+
+	.gov-pillar.is-active {
+		background: var(--color-surface-2);
+	}
+
+	.gov-index,
+	.gov-flow-index {
+		color: var(--color-primary);
+		font-size: var(--text-caption-size);
+		font-weight: 700;
+		letter-spacing: 0.08em;
+	}
+
+	.gov-pillar-title,
+	.gov-detail-title {
+		font-size: var(--text-body-sm-size);
+		font-weight: 700;
+		line-height: 1.5;
+	}
+
+	.gov-detail {
+		margin-top: var(--space-md);
+		padding: var(--space-md);
+		border: 1px solid var(--color-hairline);
+		background: var(--color-canvas);
+	}
+
+	.gov-items {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-xs);
+		margin-top: var(--space-sm);
+	}
+
+	.gov-items li {
+		padding: 4px 8px;
+		border: 1px solid var(--color-hairline);
+		background: var(--color-surface-1);
+		font-size: var(--text-caption-size);
+		font-weight: 700;
+	}
+
+	.gov-body {
+		margin-top: var(--space-sm);
+		color: var(--color-ink-muted);
+	}
+
+	.gov-flow {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: var(--space-xs);
+		margin-top: var(--space-md);
+	}
+
+	.gov-flow li {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		padding: var(--space-sm);
+		border: 1px solid var(--color-hairline);
+		background: var(--color-canvas);
+		font-size: var(--text-caption-size);
+		font-weight: 700;
+		line-height: 1.4;
+	}
+
+	@media (max-width: 520px) {
+		.gov-flow {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+</style>
