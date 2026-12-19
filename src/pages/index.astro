@@ -1,5 +1,13 @@
 ---
 // ルート `/` は日本語 `/ja/` へ送る（JS 無効時は meta refresh）
+// クローラが `/` を先に読む場合でも、日本語の OGP を返す
+import { SITE } from '../lib/site';
+import { useTranslations } from '../lib/i18n/ui';
+
+const t = useTranslations('ja');
+const canonicalUrl = new URL('/ja/', Astro.site);
+const ogImageUrl = new URL(SITE.ogImagePath, Astro.site);
+const siteName = SITE.nameJa;
 ---
 
 <!doctype html>
@@ -8,7 +16,28 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="robots" content="noindex" />
-		<title>Redirecting…</title>
+		<title>{t('meta.title')}</title>
+		<meta name="description" content={t('meta.description')} />
+		<link rel="canonical" href={canonicalUrl} />
+
+		<meta property="og:title" content={t('meta.title')} />
+		<meta property="og:description" content={t('meta.description')} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:site_name" content={siteName} />
+		<meta property="og:locale" content="ja_JP" />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={t('meta.ogAlt')} />
+
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={t('meta.title')} />
+		<meta name="twitter:description" content={t('meta.description')} />
+		<meta name="twitter:image" content={ogImageUrl} />
+		<meta name="twitter:image:alt" content={t('meta.ogAlt')} />
+
 		<script src="/locale-redirect.js" is:inline></script>
 		<noscript>
 			<meta http-equiv="refresh" content="0;url=/ja/" />
