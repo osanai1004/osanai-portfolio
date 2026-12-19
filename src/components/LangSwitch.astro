@@ -1,0 +1,91 @@
+---
+import { LOCALES, type Locale } from '../lib/site';
+import { useTranslations } from '../lib/i18n/ui';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const labels: Record<Locale, string> = {
+	ja: t('nav.langJa'),
+	en: t('nav.langEn'),
+};
+---
+
+<nav class="lang-switch" aria-label={t('nav.lang')}>
+	{
+		LOCALES.map((code, index) => (
+			<>
+				{index > 0 && (
+					<span class="lang-sep" aria-hidden="true">
+						/
+					</span>
+				)}
+				<a
+					class:list={['lang-link', 'caption', code === locale && 'is-current']}
+					href={`/${code}/`}
+					hreflang={code}
+					lang={code}
+					aria-current={code === locale ? 'page' : undefined}
+					data-lang-switch
+				>
+					{labels[code]}
+				</a>
+			</>
+		))
+	}
+</nav>
+
+<style>
+	.lang-switch {
+		display: inline-flex;
+		align-items: center;
+		height: 40px;
+		padding-inline: var(--space-xxs);
+		border: 1px solid var(--color-hairline-strong);
+		border-radius: var(--rounded-md);
+		background: var(--color-canvas);
+	}
+
+	.lang-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 36px;
+		min-height: 40px;
+		padding-inline: var(--space-xs);
+		color: var(--color-ink-muted);
+		font-weight: 700;
+		letter-spacing: 0.04em;
+	}
+
+	@media (max-width: 768px) {
+		.lang-switch {
+			padding-inline: 0;
+		}
+
+		.lang-link {
+			min-width: 32px;
+			padding-inline: var(--space-xxs);
+		}
+	}
+
+	.lang-link:hover {
+		color: var(--color-ink);
+	}
+
+	.lang-link.is-current {
+		color: var(--color-ink);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.lang-sep {
+		color: var(--color-ink-tertiary);
+		font-size: var(--text-caption-size);
+		line-height: 1;
+	}
+</style>

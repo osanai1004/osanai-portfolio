@@ -11,7 +11,7 @@ import { LOCALES, SITE, type Locale } from '../../lib/site';
 import { useTranslations } from '../../lib/i18n/ui';
 import { CAREER, STRENGTHS, TECH_GROUPS } from '../../lib/profile';
 import { CASE_STUDIES, OFFERINGS } from '../../lib/offerings';
-import { splitLeadPhrases } from '../../lib/phrases';
+import { listSeparator, splitLeadPhrases } from '../../lib/phrases';
 
 export function getStaticPaths() {
 	return LOCALES.map((lang) => ({ params: { lang } }));
@@ -201,7 +201,7 @@ const t = useTranslations(locale);
 								<p class="caption career-period">{item.period[locale]}</p>
 								<div>
 									<h3 class="card-title">
-										<Phrases parts={item.titleParts[locale]} sep="・" />
+										<Phrases parts={item.titleParts[locale]} sep={listSeparator(locale)} />
 									</h3>
 									<p class="body-sm career-desc">
 										<Phrases parts={splitLeadPhrases(item.desc[locale])} />

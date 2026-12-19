@@ -29,6 +29,15 @@
 		});
 	});
 
+	document.querySelectorAll('[data-lang-switch]').forEach(function (link) {
+		link.addEventListener('click', function () {
+			if (!location.hash) return;
+			var href = link.getAttribute('href');
+			if (!href) return;
+			link.setAttribute('href', href.split('#')[0] + location.hash);
+		});
+	});
+
 	document.querySelectorAll('details.menu').forEach(function (menu) {
 		menu.querySelectorAll('a').forEach(function (link) {
 			link.addEventListener('click', function () {
