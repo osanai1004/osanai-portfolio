@@ -15,7 +15,7 @@ export const OFFERINGS: readonly Offering[] = [
 			en: 'Corporate sites, landing pages, measurement, and search foundations',
 		},
 		body: {
-			ja: 'レスポンシブ設計に加え、公式LINEやメールへの問い合わせ導線を設計します。Google Search Console・GA4・構造化データなど、検索エンジンとAIに正しく伝わる土台づくりと計測設計まで対応します。',
+			ja: 'レスポンシブ設計に加え、公式LINEへの相談導線・基本設定やメールでの問い合わせ導線を設計します。Google Search Console・GA4・構造化データなど、検索エンジンとAIに正しく伝わる土台づくりと計測設計まで対応します。',
 			en: 'I design responsive pages and inquiry paths to official LINE or email. I also set up Google Search Console, GA4, and structured data so search engines and AI systems can read the site correctly.',
 		},
 	},
@@ -84,8 +84,8 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
 			en: 'Delivered an admin view where candidates, jobs, and hiring status can be checked in daily work.',
 		},
 		mockLabel: {
-			ja: '求職者・求人の一覧と進捗管理画面の匿名モック',
-			en: 'Anonymized mock of candidate, job, and progress screens',
+			ja: '求職者・求人の一覧と進捗管理画面の操作イメージ',
+			en: 'Interactive preview of candidate, job, and progress screens',
 		},
 	},
 	{
@@ -107,8 +107,8 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
 			en: 'Built a workflow view that can be operated and improved over time.',
 		},
 		mockLabel: {
-			ja: '出品・在庫・精算管理画面の匿名モック',
-			en: 'Anonymized mock of listing, inventory, and settlement screens',
+			ja: '出品・在庫・精算管理画面の操作イメージ',
+			en: 'Interactive preview of listing, inventory, and settlement screens',
 		},
 	},
 	{
@@ -122,7 +122,7 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
 			en: 'The site could be published, but inquiry paths and the search/measurement foundation were incomplete.',
 		},
 		role: {
-			ja: 'LP構成、Search Console / GA4 の計測、公式LINEへの相談導線の設計と実装を担当。',
+			ja: 'LP構成、Search Console / GA4 の計測、公式LINEへの相談導線・基本設定を担当。',
 			en: 'Designed and implemented the page structure, Search Console / GA4 measurement, and the official LINE inquiry path.',
 		},
 		outcome: {
@@ -130,8 +130,8 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
 			en: 'Put inquiry paths and measurement in place so visitors can read the offer and reach contact.',
 		},
 		mockLabel: {
-			ja: 'LP構成・計測・公式LINE導線の匿名モック',
-			en: 'Anonymized mock of landing page structure, measurement, and LINE inquiry flow',
+			ja: 'LP構成・計測・公式LINE導線の操作イメージ',
+			en: 'Interactive preview of landing page structure, measurement, and LINE inquiry flow',
 		},
 	},
 	{
@@ -153,8 +153,8 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
 			en: 'Established a ledger of who can use what, plus a repeatable flow from request to access change.',
 		},
 		mockLabel: {
-			ja: 'IT資産・権限管理台帳と運用フローの匿名モック',
-			en: 'Anonymized mock of IT asset, access ledger, and operating flow',
+			ja: 'IT資産・権限管理台帳と運用フローの操作イメージ',
+			en: 'Interactive preview of IT asset, access ledger, and operating flow',
 		},
 	},
 ];
@@ -165,45 +165,160 @@ export type ProcessStep = {
 	body: Record<Locale, string>;
 };
 
-export const PROCESS_STEPS: readonly ProcessStep[] = [
-	{
-		id: 'hearing',
-		title: { ja: 'ヒアリング', en: 'Hearing' },
-		body: {
-			ja: '業務の目的、制約、関係者を伺います。',
-			en: 'I ask about the business goal, constraints, and stakeholders.',
+export type ProcessFlowStep = {
+	id: string;
+	icon: 'chat' | 'doc' | 'layout' | 'design' | 'build' | 'launch' | 'mock';
+	title: Record<Locale, string>;
+	todo: Record<Locale, string>;
+	check: Record<Locale, string>;
+};
+
+export const PROCESS_FLOWS = {
+	web: [
+		{
+			id: 'hearing',
+			icon: 'chat',
+			title: { ja: '初回ヒアリング', en: 'Kickoff hearing' },
+			todo: {
+				ja: '課題・目的・ご予算感・公開時期をオンラインで伺います。',
+				en: 'I ask online about the goal, budget range, and launch timing.',
+			},
+			check: {
+				ja: '現状の課題と、公開したい時期をお知らせください。',
+				en: 'Please share the current issues and preferred launch timing.',
+			},
 		},
-	},
-	{
-		id: 'scope',
-		title: { ja: '範囲の切り分け', en: 'Scope split' },
-		body: {
-			ja: '「今やる／後回し／やらない」を整理します。',
-			en: 'I sort the work into do now, later, or not at all.',
+		{
+			id: 'estimate',
+			icon: 'doc',
+			title: { ja: 'お見積り・ご契約', en: 'Estimate and agreement' },
+			todo: {
+				ja: '範囲とスケジュール・費用を明確にご提示し、合意します。',
+				en: 'I present scope, schedule, and cost, then we agree.',
+			},
+			check: {
+				ja: '範囲と費用をご確認のうえ、ご契約ください。',
+				en: 'Please review the scope and cost before we start.',
+			},
 		},
-	},
-	{
-		id: 'mock',
-		title: { ja: '動くモックで合意', en: 'Agree on a working mock' },
-		body: {
-			ja: '触れる試作品で、画面と業務の認識を合わせます。',
-			en: 'We align on screens and workflow with a mock you can click through.',
+		{
+			id: 'sitemap',
+			icon: 'layout',
+			title: { ja: '構成・サイトマップ作成', en: 'Structure and sitemap' },
+			todo: {
+				ja: 'ページ構成と導線設計を整理します。',
+				en: 'I organize page structure and inquiry paths.',
+			},
+			check: {
+				ja: '必要なページと導線をご確認ください。',
+				en: 'Please review the pages and paths.',
+			},
 		},
-	},
-	{
-		id: 'build',
-		title: { ja: '実装・検証', en: 'Build and verify' },
-		body: {
-			ja: '合意した範囲を実装し、動作を確認します。',
-			en: 'I implement the agreed scope and verify that it works.',
+		{
+			id: 'design',
+			icon: 'design',
+			title: { ja: 'デザイン作成・ご確認', en: 'Design review' },
+			todo: {
+				ja: 'トンマナ・レイアウトをプレビューURL等で確認いただきます。',
+				en: 'You review tone and layout on a preview URL.',
+			},
+			check: {
+				ja: '見た目と文言の修正点をお知らせください。',
+				en: 'Please send visual and copy feedback.',
+			},
 		},
-	},
-	{
-		id: 'launch',
-		title: { ja: '公開・保守', en: 'Launch and maintain' },
-		body: {
-			ja: '公開後の計測と、必要な改修に対応します。',
-			en: 'After launch I support measurement and necessary updates.',
+		{
+			id: 'build',
+			icon: 'build',
+			title: { ja: '実装・計測／LINE導線設定', en: 'Build, measurement, and LINE path' },
+			todo: {
+				ja: 'レスポンシブ実装に加え、Search Console・GA4・公式LINEへの相談導線・基本設定を組み込みます。',
+				en: 'I implement responsive pages and set up Search Console, GA4, and the official LINE inquiry path.',
+			},
+			check: {
+				ja: '表示・計測・相談導線をご確認ください。',
+				en: 'Please check display, measurement, and the inquiry path.',
+			},
 		},
-	},
-];
+		{
+			id: 'launch',
+			icon: 'launch',
+			title: { ja: '公開・運用サポート', en: 'Launch and support' },
+			todo: {
+				ja: '本番公開と、公開後の軽微な調整・保守に対応します。',
+				en: 'I publish the site and support small post-launch adjustments.',
+			},
+			check: {
+				ja: '公開後の確認結果をお知らせください。',
+				en: 'Please share any post-launch findings.',
+			},
+		},
+	],
+	app: [
+		{
+			id: 'hearing',
+			icon: 'chat',
+			title: { ja: '初回ヒアリング', en: 'Kickoff hearing' },
+			todo: {
+				ja: '現場の業務フローと課題を整理します。',
+				en: 'I map the current workflow and problems.',
+			},
+			check: {
+				ja: '業務の流れと困っている点をお知らせください。',
+				en: 'Please describe the workflow and pain points.',
+			},
+		},
+		{
+			id: 'estimate',
+			icon: 'doc',
+			title: { ja: 'お見積り・ご契約', en: 'Estimate and agreement' },
+			todo: {
+				ja: '要件定義から開発の進め方と費用をご提示します。',
+				en: 'I present the path from requirements to development, and the cost.',
+			},
+			check: {
+				ja: '進め方と費用をご確認ください。',
+				en: 'Please review the approach and cost.',
+			},
+		},
+		{
+			id: 'mock',
+			icon: 'mock',
+			title: { ja: '要件定義・動く試作品で確認', en: 'Requirements and working prototype' },
+			todo: {
+				ja: '実際に触れるWebモックで、上流の認識をすり合わせます。',
+				en: 'We align early with a web mock you can click through.',
+			},
+			check: {
+				ja: '画面と業務の流れをご確認ください。',
+				en: 'Please review the screens and workflow.',
+			},
+		},
+		{
+			id: 'build',
+			icon: 'build',
+			title: { ja: '開発・テスト', en: 'Development and testing' },
+			todo: {
+				ja: '設計・実装・受け入れ確認を段階的に進めます。',
+				en: 'I proceed through design, implementation, and acceptance checks.',
+			},
+			check: {
+				ja: '受け入れ確認の結果をお知らせください。',
+				en: 'Please share acceptance feedback.',
+			},
+		},
+		{
+			id: 'launch',
+			icon: 'launch',
+			title: { ja: '公開・保守運用', en: 'Launch and maintenance' },
+			todo: {
+				ja: '本番リリース後の改善と安定運用をサポートします。',
+				en: 'I support improvements and stable operation after release.',
+			},
+			check: {
+				ja: '運用上の改善点をお知らせください。',
+				en: 'Please share operational improvement points.',
+			},
+		},
+	],
+} as const satisfies Record<'web' | 'app', readonly ProcessFlowStep[]>;

@@ -5,10 +5,11 @@ import PersonName from '../../components/PersonName.astro';
 import MockOps from '../../components/MockOps.astro';
 import CaseMock from '../../components/CaseMock.astro';
 import TechIcon from '../../components/TechIcon.astro';
+import ProcessFlow from '../../components/ProcessFlow.astro';
 import { LOCALES, SITE, type Locale } from '../../lib/site';
 import { useTranslations } from '../../lib/i18n/ui';
-import { CAREER, TECH_AREAS } from '../../lib/profile';
-import { CASE_STUDIES, OFFERINGS, PROCESS_STEPS } from '../../lib/offerings';
+import { CAREER, TECH_GROUPS } from '../../lib/profile';
+import { CASE_STUDIES, OFFERINGS } from '../../lib/offerings';
 
 export function getStaticPaths() {
 	return LOCALES.map((lang) => ({ params: { lang } }));
@@ -99,17 +100,7 @@ const t = useTranslations(locale);
 	<div class="reveal">
 	<Section id="process" eyebrow={t('process.eyebrow')} title={t('process.title')}>
 		<p class="section-lead body-lg">{t('process.lead')}</p>
-		<ol class="process-list">
-			{
-				PROCESS_STEPS.map((step, index) => (
-					<li class="process-item">
-						<p class="process-index caption">{String(index + 1).padStart(2, '0')}</p>
-						<h3 class="card-title">{step.title[locale]}</h3>
-						<p class="body-sm process-body">{step.body[locale]}</p>
-					</li>
-				))
-			}
-		</ol>
+		<ProcessFlow locale={locale} />
 	</Section>
 	</div>
 
@@ -135,20 +126,41 @@ const t = useTranslations(locale);
 	<div class="reveal">
 	<Section id="tech" eyebrow={t('tech.eyebrow')} title={t('tech.title')}>
 		<p class="section-lead body-lg">{t('tech.lead')}</p>
-		<ul class="tech-list">
+		<div class="tech-groups">
 			{
-				TECH_AREAS.map((item) => (
-					<li class="tech-item body-sm">
-						<TechIcon id={item.id} />
-						<span>{item.label[locale]}</span>
-					</li>
+				TECH_GROUPS.map((group) => (
+					<section class="tech-group">
+						<h3 class="tech-group-title body-sm">{group.title[locale]}</h3>
+						<ul class="tech-list">
+							{group.items.map((item) => (
+								<li class="tech-item body-sm">
+									{item.href ? (
+										<a class="tech-link" href={SITE.githubUrl} rel="noopener noreferrer" target="_blank">
+											<span class="tech-badge"><TechIcon id={item.id} /></span>
+											<span>{item.label[locale]}</span>
+										</a>
+									) : (
+										<>
+											<span class="tech-badge"><TechIcon id={item.id} /></span>
+											<span>{item.label[locale]}</span>
+										</>
+									)}
+								</li>
+							))}
+							{group.pair && (
+								<li class="tech-item tech-pair body-sm">
+									<span class="tech-badge"><TechIcon id={group.pair[0].id} /></span>
+									<span>{group.pair[0].label[locale]}</span>
+									<span class="tech-sep" aria-hidden="true">|</span>
+									<span class="tech-badge"><TechIcon id={group.pair[1].id} /></span>
+									<span>{group.pair[1].label[locale]}</span>
+								</li>
+							)}
+						</ul>
+					</section>
 				))
 			}
-		</ul>
-		<a class="tech-github body-sm" href={SITE.githubUrl} rel="noopener noreferrer" target="_blank">
-			<TechIcon id="github" />
-			<span>{t('tech.github')}</span>
-		</a>
+		</div>
 	</Section>
 	</div>
 
@@ -299,6 +311,18 @@ const t = useTranslations(locale);
 		font-weight: 700;
 	}
 
+	.tech-groups {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-xl);
+	}
+
+	.tech-group-title {
+		margin-bottom: var(--space-sm);
+		color: var(--color-ink-muted);
+		font-weight: 700;
+	}
+
 	.tech-list {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
@@ -309,7 +333,7 @@ const t = useTranslations(locale);
 		display: flex;
 		align-items: center;
 		gap: var(--space-sm);
-		min-height: 52px;
+		min-height: 56px;
 		padding: var(--space-sm);
 		border: 1px solid var(--color-hairline);
 		background: var(--color-surface-1);
@@ -320,18 +344,31 @@ const t = useTranslations(locale);
 		border-color: var(--color-primary);
 	}
 
-	.tech-github {
-		display: inline-flex;
+	.tech-link {
+		display: flex;
 		align-items: center;
-		gap: var(--space-xs);
-		margin-top: var(--space-lg);
-		color: var(--color-ink-muted);
-		border-bottom: 1px solid transparent;
+		gap: var(--space-sm);
+		width: 100%;
 	}
 
-	.tech-github:hover {
-		color: var(--color-ink);
-		border-bottom-color: var(--color-primary);
+	.tech-badge {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 32px;
+		height: 32px;
+		border: 1px solid var(--color-hairline);
+		border-radius: var(--rounded-md);
+		background: var(--color-canvas);
+		flex-shrink: 0;
+	}
+
+	.tech-pair {
+		grid-column: span 2;
+	}
+
+	.tech-sep {
+		color: var(--color-ink-tertiary);
 	}
 
 	.contact {

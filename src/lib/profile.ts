@@ -7,7 +7,7 @@ export type CareerItem = {
 	desc: Record<Locale, string>;
 };
 
-/** 経歴。社名・正式な役職名は出さず、役割の流れだけを書く */
+/** 経歴。役割の流れを書く */
 export const CAREER: readonly CareerItem[] = [
 	{
 		period: { ja: '〜2025', en: 'Until 2025' },
@@ -38,24 +38,60 @@ export const CAREER: readonly CareerItem[] = [
 	},
 ];
 
-export type TechArea = {
+export type TechItem = {
 	id: TechIconId;
 	label: Record<Locale, string>;
+	href?: string;
 };
 
-/** 主な技術領域。公式アイコン付きで控えめに並べる */
-export const TECH_AREAS: readonly TechArea[] = [
-	{ id: 'astro', label: { ja: 'Astro', en: 'Astro' } },
-	{ id: 'nextdotjs', label: { ja: 'Next.js', en: 'Next.js' } },
-	{ id: 'react', label: { ja: 'React', en: 'React' } },
-	{ id: 'typescript', label: { ja: 'TypeScript', en: 'TypeScript' } },
-	{ id: 'nodedotjs', label: { ja: 'Node.js', en: 'Node.js' } },
-	{ id: 'vercel', label: { ja: 'Vercel', en: 'Vercel' } },
-	{ id: 'cloudflare', label: { ja: 'Cloudflare', en: 'Cloudflare' } },
-	{ id: 'amazonwebservices', label: { ja: 'AWS', en: 'AWS' } },
-	{ id: 'postgresql', label: { ja: 'PostgreSQL', en: 'PostgreSQL' } },
-	{ id: 'googlesearchconsole', label: { ja: 'Search Console', en: 'Search Console' } },
-	{ id: 'googleanalytics', label: { ja: 'Google Analytics 4', en: 'Google Analytics 4' } },
-	{ id: 'line', label: { ja: 'LINE Messaging API', en: 'LINE Messaging API' } },
-	{ id: 'github', label: { ja: 'GitHub', en: 'GitHub' } },
+export type TechGroup = {
+	id: string;
+	title: Record<Locale, string>;
+	items: readonly TechItem[];
+	pair?: readonly [TechItem, TechItem];
+};
+
+export const TECH_GROUPS: readonly TechGroup[] = [
+	{
+		id: 'frontend',
+		title: { ja: 'フロントエンド', en: 'Frontend' },
+		items: [
+			{ id: 'astro', label: { ja: 'Astro', en: 'Astro' } },
+			{ id: 'nextdotjs', label: { ja: 'Next.js', en: 'Next.js' } },
+			{ id: 'react', label: { ja: 'React', en: 'React' } },
+			{ id: 'typescript', label: { ja: 'TypeScript', en: 'TypeScript' } },
+			{ id: 'tailwindcss', label: { ja: 'Tailwind CSS', en: 'Tailwind CSS' } },
+		],
+	},
+	{
+		id: 'backend',
+		title: { ja: 'バックエンド・DB', en: 'Backend and DB' },
+		items: [
+			{ id: 'nodedotjs', label: { ja: 'Node.js', en: 'Node.js' } },
+			{ id: 'api', label: { ja: 'REST API', en: 'REST API' } },
+		],
+		pair: [
+			{ id: 'postgresql', label: { ja: 'PostgreSQL', en: 'PostgreSQL' } },
+			{ id: 'mysql', label: { ja: 'MySQL', en: 'MySQL' } },
+		],
+	},
+	{
+		id: 'infra',
+		title: { ja: 'インフラ・開発', en: 'Infrastructure and development' },
+		items: [
+			{ id: 'vercel', label: { ja: 'Vercel', en: 'Vercel' } },
+			{ id: 'cloudflare', label: { ja: 'Cloudflare', en: 'Cloudflare' } },
+			{ id: 'amazonwebservices', label: { ja: 'AWS', en: 'AWS' } },
+			{ id: 'github', label: { ja: 'GitHub', en: 'GitHub' }, href: 'github' },
+		],
+	},
+	{
+		id: 'measure',
+		title: { ja: '計測・連携', en: 'Measurement and integrations' },
+		items: [
+			{ id: 'googlesearchconsole', label: { ja: 'Google Search Console', en: 'Google Search Console' } },
+			{ id: 'googleanalytics', label: { ja: 'Google Analytics 4', en: 'Google Analytics 4' } },
+			{ id: 'line', label: { ja: 'LINE Messaging API', en: 'LINE Messaging API' } },
+		],
+	},
 ];

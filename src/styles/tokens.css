@@ -34,8 +34,12 @@
 	--color-status-wait-bg: #f1f5f9;
 	--color-status-done: #166534;
 	--color-status-done-bg: #f0fdf4;
+	--color-status-teal: #0f766e;
+	--color-status-teal-bg: #f0fdfa;
 	--color-meter: #1d4ed8;
 	--color-meter-track: #e2e8f0;
+	--color-mock-window: #f8fafc;
+	--color-mock-panel: #ffffff;
 
 	/* ---- Typography ---- */
 	--font-sans: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
@@ -63,7 +67,7 @@
 	--rounded-md: 4px;
 	--rounded-lg: 4px;
 	--rounded-xl: 4px;
-	--rounded-pill: 4px;
+	--rounded-pill: 9999px;
 
 	/* ---- Spacing（base 4px） ---- */
 	--space-xxs: 4px;
@@ -106,8 +110,12 @@
 	--color-status-wait-bg: #1e293b;
 	--color-status-done: #86efac;
 	--color-status-done-bg: #1e293b;
+	--color-status-teal: #5eead4;
+	--color-status-teal-bg: #1e293b;
 	--color-meter: #60a5fa;
 	--color-meter-track: #1e293b;
+	--color-mock-window: #0f172a;
+	--color-mock-panel: #111827;
 
 	color-scheme: dark;
 }

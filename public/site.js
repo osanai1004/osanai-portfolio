@@ -80,6 +80,34 @@
 				applyFilter(filter.dataset.filter);
 			});
 		});
+
+		var periods = Array.prototype.slice.call(root.querySelectorAll('[data-period]'));
+		var periodPanels = Array.prototype.slice.call(root.querySelectorAll('[data-period-panel]'));
+		periods.forEach(function (period) {
+			period.addEventListener('click', function () {
+				setPressed(periods, period);
+				periodPanels.forEach(function (panel) {
+					panel.hidden = panel.dataset.periodPanel !== period.dataset.period;
+				});
+			});
+		});
+	});
+
+	document.querySelectorAll('[data-flow-root]').forEach(function (root) {
+		var buttons = Array.prototype.slice.call(root.querySelectorAll('[data-flow]'));
+		var panels = Array.prototype.slice.call(root.querySelectorAll('[data-flow-panel]'));
+		buttons.forEach(function (button) {
+			button.addEventListener('click', function () {
+				buttons.forEach(function (item) {
+					var on = item === button;
+					item.classList.toggle('is-active', on);
+					item.setAttribute('aria-pressed', on ? 'true' : 'false');
+				});
+				panels.forEach(function (panel) {
+					panel.hidden = panel.dataset.flowPanel !== button.dataset.flow;
+				});
+			});
+		});
 	});
 
 	if (document.documentElement.dataset.reveal === 'on' && 'IntersectionObserver' in window) {
