@@ -1,6 +1,7 @@
 ---
 import { SITE, type Locale } from '../lib/site';
 import { useTranslations } from '../lib/i18n/ui';
+import LangSwitch from './LangSwitch.astro';
 import PersonName from './PersonName.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
@@ -29,6 +30,7 @@ const navItems = [
 		</nav>
 		<div class="actions">
 			<ThemeToggle locale={locale} />
+			<LangSwitch locale={locale} />
 			<a class="button-primary header-cta" href={SITE.lineUrl} rel="noopener noreferrer" target="_blank">
 				{t('nav.cta')}
 			</a>
@@ -63,6 +65,7 @@ const navItems = [
 		display: flex;
 		align-items: center;
 		min-width: 0;
+		flex: 1 1 auto;
 	}
 
 	.brand-name {
@@ -89,6 +92,7 @@ const navItems = [
 		display: flex;
 		align-items: center;
 		gap: var(--space-sm);
+		flex-shrink: 0;
 	}
 
 	.header-cta {
@@ -142,8 +146,16 @@ const navItems = [
 			display: block;
 		}
 
+		.header-inner {
+			gap: var(--space-sm);
+		}
+
 		.header-cta {
-			padding-inline: var(--space-sm);
+			display: none;
+		}
+
+		.actions {
+			gap: var(--space-xs);
 		}
 	}
 </style>

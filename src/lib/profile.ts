@@ -24,7 +24,7 @@ export const CAREER: readonly CareerItem[] = [
 		title: { ja: '開発・プロダクト推進へ', en: 'Moved into development and product work' },
 		titleParts: {
 			ja: ['開発・プロダクト推進へ'],
-			en: ['Moved into development', 'and product work'],
+			en: ['Moved into development and product work'],
 		},
 		desc: {
 			ja: '曖昧な要望を、作る範囲と仕様に落とし、実装と検証まで担う仕事へ移りました。',
@@ -39,7 +39,7 @@ export const CAREER: readonly CareerItem[] = [
 		},
 		titleParts: {
 			ja: ['開発組織のリード', 'プロダクト推進', '社内ICT統括'],
-			en: ['Development leadership', 'product delivery', 'internal ICT'],
+			en: ['Development leadership, product delivery, and internal ICT'],
 		},
 		desc: {
 			ja: '大手企業グループのテック事業会社で開発の進行、プロダクトの推進、社内ICTとセキュリティ統制を担当しながら、個人でも受託しています。',
