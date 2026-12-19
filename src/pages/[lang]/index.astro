@@ -150,6 +150,11 @@ const t = useTranslations(locale);
 			<Phrases parts={splitLeadPhrases(t('process.lead'))} />
 		</p>
 		<ProcessFlow locale={locale} />
+		<div class="process-actions">
+			<a class="button-primary" href={SITE.lineUrl} rel="noopener noreferrer" target="_blank">
+				{t('contact.line')}
+			</a>
+		</div>
 	</Section>
 	</div>
 
@@ -360,6 +365,10 @@ const t = useTranslations(locale);
 		max-width: 46em;
 		margin-bottom: var(--space-xl);
 		color: var(--color-ink-muted);
+	}
+
+	.process-actions {
+		margin-top: var(--space-xl);
 	}
 
 	.service-list {

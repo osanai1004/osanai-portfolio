@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "qa": "npm run build && node scripts/qa.mjs",
     "astro": "astro"
   },
   "dependencies": {

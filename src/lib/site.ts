@@ -23,7 +23,9 @@ export const SITE = {
 	githubUser: 'osanai1004', // pragma: allowlist secret
 	/** OGP（URL共有プレビュー）画像 */
 	ogImagePath: '/images/og.png',
-	/** 公式LINE（受託相談の主窓口） */
+	/** 公式LINE Basic ID */
+	lineId: '@631ybpaf',
+	/** 公式LINE（受託相談の主窓口）。友だち追加 URL */
 	lineUrl: 'https://line.me/R/ti/p/@631ybpaf',
 	/** 相談用メールアドレス */
 	email: 't.osanai.business@gmail.com',

@@ -15,6 +15,7 @@ npm run dev      # http://localhost:4321
 npm run build    # dist/ に静的出力
 npm run preview  # ビルド結果をローカル確認
 npx astro check  # 型チェック
+npm run qa       # ビルド後に全ルートのリンク・CTA・公式LINE / mailto を機械検証
 ```
 
 Node.js 24 系が必要。

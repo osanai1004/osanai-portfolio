@@ -15,10 +15,17 @@ const year = new Date().getFullYear();
 <footer class="footer">
 	<div class="container footer-inner">
 		<p class="caption">© {year} {t('footer.copy')}</p>
-		<a class="github-link caption" href={SITE.githubUrl} rel="noopener noreferrer" target="_blank">
-			<TechIcon id="github" />
-			<span>{t('tech.github')}</span>
-		</a>
+		<div class="footer-links">
+			<a class="footer-link caption" href={SITE.lineUrl} rel="noopener noreferrer" target="_blank">
+				<TechIcon id="line" />
+				<span>{t('profile.line')}</span>
+			</a>
+			<a class="footer-link caption" href={`mailto:${SITE.email}`}>{t('contact.email')}</a>
+			<a class="github-link caption" href={SITE.githubUrl} rel="noopener noreferrer" target="_blank">
+				<TechIcon id="github" />
+				<span>{t('tech.github')}</span>
+			</a>
+		</div>
 	</div>
 </footer>
 
@@ -37,6 +44,14 @@ const year = new Date().getFullYear();
 		color: var(--color-ink-muted);
 	}
 
+	.footer-links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-md);
+	}
+
+	.footer-link,
 	.github-link {
 		display: inline-flex;
 		align-items: center;
@@ -45,6 +60,7 @@ const year = new Date().getFullYear();
 		border-bottom: 1px solid transparent;
 	}
 
+	.footer-link:hover,
 	.github-link:hover {
 		color: var(--color-ink);
 		border-bottom-color: var(--color-primary);
