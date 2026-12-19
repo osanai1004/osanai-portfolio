@@ -4,10 +4,12 @@
 
 ## 必須ルール
 
-- **デザイントークン**: 色・余白・角丸・タイポは `src/styles/tokens.css` の CSS 変数のみ使用する。ハードコード禁止。トークンの正本は [VoltAgent/awesome-design-md の linear.app/DESIGN.md](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/linear.app/DESIGN.md)
-- **アクセント色は希少に**: lavender（`--color-primary`）はブランドマーク・主要 CTA・フォーカスリング・リンク強調のみ。背景やカード塗りに使わない
+- **デザイントークン**: 色・余白・角丸・タイポは `src/styles/tokens.css` の CSS 変数のみ使用する。ハードコード禁止。トークンの正本は [デジタル庁デザインシステム](https://design.digital.go.jp/)
+- **アクセント色は希少に**: 青（`--color-primary`）は主要 CTA・フォーカスリング・リンク強調のみ。背景やカード塗りに使わない
+- **見た目の禁止**: 紫・オレンジ、グラデーション、ぼかし（blur）、ドロップシャドウ、一律の大きな角丸は使わない。区切りは 1px の罫線と余白・タイポグラフィで行う
 - **CSP 厳守**: インラインスクリプト（`is:inline` の新規追加）・インライン `style` 属性を書かない。描画前に必要なスクリプトは `public/` に外部ファイルとして置く
 - **i18n**: UI 文言は `src/lib/i18n/ui.ts` の辞書経由のみ。ja / en 両方を必ず更新する
+- **固有名詞**: プロダクト名・クライアント名・本業の社名・正式な役職名は、本文・メタ情報・OGP・モック図・ALT・コードコメントに書かない
 - **層の依存方向**: content → lib → components/layouts → pages の一方向を維持する
 - **依存追加は最小限**: UI フレームワーク（React 等)を追加しない。静的サイトを維持する
 - **プレビュー確認後にだけ本番へ出す**: `main` への merge / push、`vercel --prod`、本番URLへの直接反映は禁止。ユーザーがプレビュー（確認用URL）で見たあと、「本番に出して」と明示したときだけ本番へ入れる。プレビューが Vercel SSO（ログイン壁）で開けない場合も、勝手に本番へ出さない。ログインが必要な旨を案内し、本番反映は待つ

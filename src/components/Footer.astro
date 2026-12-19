@@ -1,12 +1,19 @@
 ---
-import { SITE } from '../lib/site';
+import { type Locale } from '../lib/site';
+import { useTranslations } from '../lib/i18n/ui';
 
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
 const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
 	<div class="container footer-inner">
-		<p class="caption">© {year} {SITE.nameEn}</p>
+		<p class="caption">© {year} {t('footer.copy')}</p>
 	</div>
 </footer>
 
@@ -19,7 +26,7 @@ const year = new Date().getFullYear();
 
 	.footer-inner {
 		display: flex;
-		justify-content: center;
-		color: var(--color-ink-tertiary);
+		justify-content: flex-start;
+		color: var(--color-ink-muted);
 	}
 </style>

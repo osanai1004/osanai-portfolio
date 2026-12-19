@@ -19,17 +19,19 @@ function localeUrl(target: Locale): URL {
 	const path = Astro.url.pathname.replace(new RegExp(`^/${locale}(/|$)`), `/${target}$1`);
 	return new URL(path, Astro.site);
 }
+
+const siteName = locale === 'ja' ? SITE.nameJa : SITE.nameEn;
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} data-theme="light">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{t('meta.title')}</title>
 		<meta name="description" content={t('meta.description')} />
-		<meta name="author" content={SITE.nameEn} />
+		<meta name="author" content={siteName} />
 		<link rel="icon" type="image/png" href="/favicon.png" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<link rel="canonical" href={canonicalUrl} />
@@ -41,29 +43,29 @@ function localeUrl(target: Locale): URL {
 		<meta property="og:description" content={t('meta.description')} />
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content={canonicalUrl} />
-		<meta property="og:site_name" content={SITE.nameEn} />
+		<meta property="og:site_name" content={siteName} />
 		<meta property="og:locale" content={locale === 'ja' ? 'ja_JP' : 'en_US'} />
 		<meta property="og:image" content={ogImageUrl} />
 		<meta property="og:image:type" content="image/png" />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content={`${SITE.nameEn} GitHub avatar`} />
+		<meta property="og:image:alt" content={t('meta.ogAlt')} />
 
 		<!-- Twitter / X -->
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={t('meta.title')} />
 		<meta name="twitter:description" content={t('meta.description')} />
 		<meta name="twitter:image" content={ogImageUrl} />
-		<meta name="twitter:image:alt" content={`${SITE.nameEn} GitHub avatar`} />
+		<meta name="twitter:image:alt" content={t('meta.ogAlt')} />
 
-		<script src="/theme-init.js" is:inline></script>
 		<script src="/scroll-init.js" is:inline></script>
 	</head>
 	<body>
+		<a class="skip-link" href="#main">{t('nav.skip')}</a>
 		<Header locale={locale} />
 		<main id="main">
 			<slot />
 		</main>
-		<Footer />
+		<Footer locale={locale} />
 	</body>
 </html>

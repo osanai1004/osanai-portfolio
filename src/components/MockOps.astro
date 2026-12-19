@@ -1,0 +1,52 @@
+---
+import type { Locale } from '../lib/site';
+import { useTranslations } from '../lib/i18n/ui';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<figure class="mock" aria-label={t('hero.mock.label')}>
+	<div class="mock-bar">
+		<p class="mock-title">{t('mock.ops.title')}</p>
+	</div>
+	<div class="mock-body">
+		<div class="mock-nav" aria-hidden="true">
+			<span class="is-active">{t('mock.ops.nav.home')}</span>
+			<span>{t('mock.ops.nav.list')}</span>
+			<span>{t('mock.ops.nav.progress')}</span>
+		</div>
+		<div class="mock-main">
+			<table class="mock-table">
+				<thead>
+					<tr>
+						<th>{t('mock.ops.col.id')}</th>
+						<th>{t('mock.ops.col.owner')}</th>
+						<th>{t('mock.ops.col.status')}</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>{t('mock.ops.row1')}</td>
+						<td>{t('mock.ops.ownerA')}</td>
+						<td><span class="mock-status">{t('mock.ops.status.open')}</span></td>
+					</tr>
+					<tr>
+						<td>{t('mock.ops.row2')}</td>
+						<td>{t('mock.ops.ownerB')}</td>
+						<td><span class="mock-status">{t('mock.ops.status.wait')}</span></td>
+					</tr>
+					<tr>
+						<td>{t('mock.ops.row3')}</td>
+						<td>{t('mock.ops.ownerA')}</td>
+						<td><span class="mock-status">{t('mock.ops.status.done')}</span></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</figure>

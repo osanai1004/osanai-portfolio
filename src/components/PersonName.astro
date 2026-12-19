@@ -1,15 +1,13 @@
 ---
 /**
  * 氏名表示
- * - ja: 漢字 + ルビ（読み仮名）で初見の読みやすさを担保
+ * - ja: 漢字（ヘッダーは「小山内 僚」）
  * - en: Tsukasa Osanai
- * - compact: ヘッダー向け（ja は読みやすい「小山内つかさ」）
  */
 import { SITE, type Locale } from '../lib/site';
 
 interface Props {
 	locale: Locale;
-	/** hero: 大きな見出し用ルビ / compact: ヘッダー用 */
 	variant?: 'hero' | 'compact';
 }
 
@@ -20,7 +18,7 @@ const { locale, variant = 'hero' } = Astro.props;
 	locale === 'en' ? (
 		<span class:list={['person-name', variant]}>{SITE.nameEn}</span>
 	) : variant === 'compact' ? (
-		<span class:list={['person-name', variant]}>{SITE.nameJaReadable}</span>
+		<span class:list={['person-name', variant]}>{SITE.nameJa}</span>
 	) : (
 		<span class:list={['person-name', variant]}>
 			<ruby>
@@ -62,6 +60,6 @@ const { locale, variant = 'hero' } = Astro.props;
 	}
 
 	.person-name.compact {
-		font-weight: 500;
+		font-weight: 700;
 	}
 </style>

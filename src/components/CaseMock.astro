@@ -1,0 +1,155 @@
+---
+import type { Locale } from '../lib/site';
+import { useTranslations } from '../lib/i18n/ui';
+import type { CaseStudy } from '../lib/offerings';
+
+interface Props {
+	locale: Locale;
+	study: CaseStudy;
+}
+
+const { locale, study } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<figure class="mock" aria-label={study.mockLabel[locale]}>
+	<div class="mock-bar">
+		<p class="mock-title">
+			{
+				study.id === 'recruit'
+					? t('mock.recruit.title')
+					: study.id === 'resale'
+						? t('mock.resale.title')
+						: study.id === 'lp'
+							? t('mock.lp.title')
+							: t('mock.ict.title')
+			}
+		</p>
+	</div>
+	<div class="mock-main">
+		{
+			study.id === 'recruit' && (
+				<>
+					<div class="mock-tabs" aria-hidden="true">
+						<span class="is-active">{t('mock.recruit.tab.candidates')}</span>
+						<span>{t('mock.recruit.tab.jobs')}</span>
+					</div>
+					<table class="mock-table">
+						<thead>
+							<tr>
+								<th>{t('mock.recruit.col.name')}</th>
+								<th>{t('mock.recruit.col.job')}</th>
+								<th>{t('mock.recruit.col.stage')}</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>{t('mock.recruit.row1')}</td>
+								<td>{t('mock.recruit.job1')}</td>
+								<td>{t('mock.recruit.stage1')}</td>
+							</tr>
+							<tr>
+								<td>{t('mock.recruit.row2')}</td>
+								<td>{t('mock.recruit.job2')}</td>
+								<td>{t('mock.recruit.stage2')}</td>
+							</tr>
+							<tr>
+								<td>{t('mock.recruit.row3')}</td>
+								<td>{t('mock.recruit.job1')}</td>
+								<td>{t('mock.recruit.stage3')}</td>
+							</tr>
+						</tbody>
+					</table>
+				</>
+			)
+		}
+		{
+			study.id === 'resale' && (
+				<table class="mock-table">
+					<thead>
+						<tr>
+							<th>{t('mock.resale.col.listing')}</th>
+							<th>{t('mock.resale.col.stock')}</th>
+							<th>{t('mock.resale.col.settle')}</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>{t('mock.resale.row1')}</td>
+							<td>{t('mock.resale.stock1')}</td>
+							<td>{t('mock.resale.settle1')}</td>
+						</tr>
+						<tr>
+							<td>{t('mock.resale.row2')}</td>
+							<td>{t('mock.resale.stock2')}</td>
+							<td>{t('mock.resale.settle2')}</td>
+						</tr>
+						<tr>
+							<td>{t('mock.resale.row3')}</td>
+							<td>{t('mock.resale.stock3')}</td>
+							<td>{t('mock.resale.settle3')}</td>
+						</tr>
+					</tbody>
+				</table>
+			)
+		}
+		{
+			study.id === 'lp' && (
+				<div class="mock-lp">
+					<div class="mock-lp-hero">
+						<p>{t('mock.lp.hero')}</p>
+						<span class="mock-lp-cta">{t('mock.lp.cta')}</span>
+					</div>
+					<p class="caption">{t('mock.lp.measure')}</p>
+					<div class="mock-metrics">
+						<div class="mock-metric">
+							<strong>{t('mock.lp.gsc')}</strong>
+							{t('mock.lp.measureValue')}
+						</div>
+						<div class="mock-metric">
+							<strong>{t('mock.lp.ga4')}</strong>
+							{t('mock.lp.measureValue')}
+						</div>
+						<div class="mock-metric">
+							<strong>{t('mock.lp.schema')}</strong>
+							{t('mock.lp.schemaValue')}
+						</div>
+					</div>
+				</div>
+			)
+		}
+		{
+			study.id === 'ict' && (
+				<>
+					<table class="mock-table">
+						<thead>
+							<tr>
+								<th>{t('mock.ict.col.asset')}</th>
+								<th>{t('mock.ict.col.user')}</th>
+								<th>{t('mock.ict.col.access')}</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>{t('mock.ict.row1')}</td>
+								<td>{t('mock.ict.user1')}</td>
+								<td>{t('mock.ict.access1')}</td>
+							</tr>
+							<tr>
+								<td>{t('mock.ict.row2')}</td>
+								<td>{t('mock.ict.user2')}</td>
+								<td>{t('mock.ict.access2')}</td>
+							</tr>
+							<tr>
+								<td>{t('mock.ict.row3')}</td>
+								<td>{t('mock.ict.user1')}</td>
+								<td>{t('mock.ict.access2')}</td>
+							</tr>
+						</tbody>
+					</table>
+					<p class="mock-flow">{t('mock.ict.flow')}</p>
+				</>
+			)
+		}
+	</div>
+</figure>
