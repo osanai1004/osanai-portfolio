@@ -8,45 +8,108 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
+
+const rows = [
+	{ id: t('mock.ops.row1'), owner: t('mock.ops.ownerA'), status: 'open', label: t('mock.ops.status.open'), lead: '1.2' },
+	{ id: t('mock.ops.row2'), owner: t('mock.ops.ownerB'), status: 'wait', label: t('mock.ops.status.wait'), lead: '2.4' },
+	{ id: t('mock.ops.row3'), owner: t('mock.ops.ownerA'), status: 'done', label: t('mock.ops.status.done'), lead: '0.8' },
+	{ id: t('mock.ops.row4'), owner: t('mock.ops.ownerB'), status: 'open', label: t('mock.ops.status.open'), lead: '1.6' },
+	{ id: t('mock.ops.row5'), owner: t('mock.ops.ownerA'), status: 'wait', label: t('mock.ops.status.wait'), lead: '3.1' },
+];
 ---
 
-<figure class="mock" aria-label={t('hero.mock.label')}>
-	<div class="mock-bar">
-		<p class="mock-title">{t('mock.ops.title')}</p>
+<figure class="mock" data-mock="ops" aria-label={t('hero.mock.label')}>
+	<div class="mock-chrome">
+		<div class="mock-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+		<p class="mock-chrome-title">{t('mock.ops.title')}</p>
+		<p class="mock-chrome-meta">{t('mock.ops.meta')}</p>
+	</div>
+	<div class="mock-toolbar">
+		<button class="mock-tab is-active" type="button" data-tab="overview" aria-selected="true">{t('mock.ops.nav.home')}</button>
+		<button class="mock-tab" type="button" data-tab="list" aria-selected="false">{t('mock.ops.nav.list')}</button>
+		<button class="mock-tab" type="button" data-tab="chart" aria-selected="false">{t('mock.ops.nav.progress')}</button>
 	</div>
 	<div class="mock-body">
-		<div class="mock-nav" aria-hidden="true">
-			<span class="is-active">{t('mock.ops.nav.home')}</span>
-			<span>{t('mock.ops.nav.list')}</span>
-			<span>{t('mock.ops.nav.progress')}</span>
-		</div>
+		<nav class="mock-nav" aria-label={t('mock.ops.title')}>
+			<button class="is-active" type="button" data-tab="overview" aria-pressed="true">
+				<span class="mock-nav-icon" aria-hidden="true"></span>{t('mock.ops.nav.home')}
+			</button>
+			<button type="button" data-tab="list" aria-pressed="false">
+				<span class="mock-nav-icon" aria-hidden="true"></span>{t('mock.ops.nav.list')}
+			</button>
+			<button type="button" data-tab="chart" aria-pressed="false">
+				<span class="mock-nav-icon" aria-hidden="true"></span>{t('mock.ops.nav.progress')}
+			</button>
+		</nav>
 		<div class="mock-main">
-			<table class="mock-table">
-				<thead>
-					<tr>
-						<th>{t('mock.ops.col.id')}</th>
-						<th>{t('mock.ops.col.owner')}</th>
-						<th>{t('mock.ops.col.status')}</th>
-					</tr>
-				</thead>
-				<tbody>
-					<tr>
-						<td>{t('mock.ops.row1')}</td>
-						<td>{t('mock.ops.ownerA')}</td>
-						<td><span class="mock-status">{t('mock.ops.status.open')}</span></td>
-					</tr>
-					<tr>
-						<td>{t('mock.ops.row2')}</td>
-						<td>{t('mock.ops.ownerB')}</td>
-						<td><span class="mock-status">{t('mock.ops.status.wait')}</span></td>
-					</tr>
-					<tr>
-						<td>{t('mock.ops.row3')}</td>
-						<td>{t('mock.ops.ownerA')}</td>
-						<td><span class="mock-status">{t('mock.ops.status.done')}</span></td>
-					</tr>
-				</tbody>
-			</table>
+			<div data-panel="overview">
+				<div class="mock-kpis">
+					<div class="mock-kpi"><span>{t('mock.ops.kpi.open')}</span><strong>12</strong></div>
+					<div class="mock-kpi"><span>{t('mock.ops.kpi.done')}</span><strong>28</strong></div>
+					<div class="mock-kpi"><span>{t('mock.ops.kpi.lead')}</span><strong>1.8</strong></div>
+				</div>
+				<table class="mock-table">
+					<thead>
+						<tr>
+							<th>{t('mock.ops.col.id')}</th>
+							<th>{t('mock.ops.col.owner')}</th>
+							<th>{t('mock.ops.col.status')}</th>
+							<th class="num">{t('mock.ops.col.lead')}</th>
+						</tr>
+					</thead>
+					<tbody>
+						{rows.slice(0, 3).map((row) => (
+							<tr>
+								<td>{row.id}</td>
+								<td>{row.owner}</td>
+								<td><span class:list={['mock-status', `mock-status-${row.status}`]}>{row.label}</span></td>
+								<td class="num">{row.lead}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+			<div data-panel="list" hidden>
+				<div class="mock-filters">
+					<button class="mock-filter is-active" type="button" data-filter="all" aria-pressed="true">{t('mock.filter.all')}</button>
+					<button class="mock-filter" type="button" data-filter="open" aria-pressed="false">{t('mock.ops.status.open')}</button>
+					<button class="mock-filter" type="button" data-filter="wait" aria-pressed="false">{t('mock.ops.status.wait')}</button>
+					<button class="mock-filter" type="button" data-filter="done" aria-pressed="false">{t('mock.ops.status.done')}</button>
+				</div>
+				<table class="mock-table">
+					<thead>
+						<tr>
+							<th>{t('mock.ops.col.id')}</th>
+							<th>{t('mock.ops.col.owner')}</th>
+							<th>{t('mock.ops.col.status')}</th>
+							<th class="num">{t('mock.ops.col.lead')}</th>
+						</tr>
+					</thead>
+					<tbody>
+						{rows.map((row) => (
+							<tr data-status={row.status}>
+								<td>{row.id}</td>
+								<td>{row.owner}</td>
+								<td><span class:list={['mock-status', `mock-status-${row.status}`]}>{row.label}</span></td>
+								<td class="num">{row.lead}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+			<div data-panel="chart" hidden>
+				<div class="mock-meter"><span>{t('mock.ops.status.open')}</span><div class="mock-meter-track"><div class="mock-meter-fill w-56"></div></div><span class="num">12</span></div>
+				<div class="mock-meter"><span>{t('mock.ops.status.wait')}</span><div class="mock-meter-track"><div class="mock-meter-fill w-28"></div></div><span class="num">6</span></div>
+				<div class="mock-meter"><span>{t('mock.ops.status.done')}</span><div class="mock-meter-track"><div class="mock-meter-fill w-84"></div></div><span class="num">28</span></div>
+				<div class="mock-bars" aria-hidden="true">
+					<div class="mock-bar-col"><i class="h-44"></i>04</div>
+					<div class="mock-bar-col"><i class="h-52"></i>05</div>
+					<div class="mock-bar-col"><i class="h-60"></i>06</div>
+					<div class="mock-bar-col"><i class="h-72"></i>07</div>
+					<div class="mock-bar-col"><i class="h-64"></i>08</div>
+					<div class="mock-bar-col"><i class="h-88"></i>09</div>
+				</div>
+			</div>
 		</div>
 	</div>
 </figure>

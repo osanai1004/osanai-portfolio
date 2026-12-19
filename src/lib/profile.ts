@@ -1,4 +1,5 @@
 import type { Locale } from './site';
+import type { TechIconId } from './icons';
 
 export type CareerItem = {
 	period: Record<Locale, string>;
@@ -37,28 +38,24 @@ export const CAREER: readonly CareerItem[] = [
 	},
 ];
 
-/** 主な技術領域。控えめに列挙する */
-export const TECH_AREAS: Record<Locale, readonly string[]> = {
-	ja: [
-		'Astro',
-		'Next.js',
-		'TypeScript',
-		'Vercel',
-		'Cloudflare',
-		'AWS',
-		'Google Search Console',
-		'GA4',
-		'構造化データ',
-	],
-	en: [
-		'Astro',
-		'Next.js',
-		'TypeScript',
-		'Vercel',
-		'Cloudflare',
-		'AWS',
-		'Google Search Console',
-		'GA4',
-		'Structured data',
-	],
+export type TechArea = {
+	id: TechIconId;
+	label: Record<Locale, string>;
 };
+
+/** 主な技術領域。公式アイコン付きで控えめに並べる */
+export const TECH_AREAS: readonly TechArea[] = [
+	{ id: 'astro', label: { ja: 'Astro', en: 'Astro' } },
+	{ id: 'nextdotjs', label: { ja: 'Next.js', en: 'Next.js' } },
+	{ id: 'react', label: { ja: 'React', en: 'React' } },
+	{ id: 'typescript', label: { ja: 'TypeScript', en: 'TypeScript' } },
+	{ id: 'nodedotjs', label: { ja: 'Node.js', en: 'Node.js' } },
+	{ id: 'vercel', label: { ja: 'Vercel', en: 'Vercel' } },
+	{ id: 'cloudflare', label: { ja: 'Cloudflare', en: 'Cloudflare' } },
+	{ id: 'amazonwebservices', label: { ja: 'AWS', en: 'AWS' } },
+	{ id: 'postgresql', label: { ja: 'PostgreSQL', en: 'PostgreSQL' } },
+	{ id: 'googlesearchconsole', label: { ja: 'Search Console', en: 'Search Console' } },
+	{ id: 'googleanalytics', label: { ja: 'Google Analytics 4', en: 'Google Analytics 4' } },
+	{ id: 'line', label: { ja: 'LINE Messaging API', en: 'LINE Messaging API' } },
+	{ id: 'github', label: { ja: 'GitHub', en: 'GitHub' } },
+];

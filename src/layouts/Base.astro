@@ -24,7 +24,7 @@ const siteName = locale === 'ja' ? SITE.nameJa : SITE.nameEn;
 ---
 
 <!doctype html>
-<html lang={locale} data-theme="light">
+<html lang={locale}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -58,6 +58,7 @@ const siteName = locale === 'ja' ? SITE.nameJa : SITE.nameEn;
 		<meta name="twitter:image" content={ogImageUrl} />
 		<meta name="twitter:image:alt" content={t('meta.ogAlt')} />
 
+		<script src="/theme-init.js" is:inline></script>
 		<script src="/scroll-init.js" is:inline></script>
 	</head>
 	<body>
@@ -67,5 +68,6 @@ const siteName = locale === 'ja' ? SITE.nameJa : SITE.nameEn;
 			<slot />
 		</main>
 		<Footer locale={locale} />
+		<script src="/site.js" is:inline></script>
 	</body>
 </html>

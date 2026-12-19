@@ -4,6 +4,7 @@ import Section from '../../components/Section.astro';
 import PersonName from '../../components/PersonName.astro';
 import MockOps from '../../components/MockOps.astro';
 import CaseMock from '../../components/CaseMock.astro';
+import TechIcon from '../../components/TechIcon.astro';
 import { LOCALES, SITE, type Locale } from '../../lib/site';
 import { useTranslations } from '../../lib/i18n/ui';
 import { CAREER, TECH_AREAS } from '../../lib/profile';
@@ -18,7 +19,7 @@ const t = useTranslations(locale);
 ---
 
 <Base locale={locale}>
-	<section class="hero">
+	<section class="hero reveal">
 		<div class="container hero-inner">
 			<div class="hero-copy">
 				<p class="eyebrow">{t('hero.eyebrow')}</p>
@@ -42,6 +43,7 @@ const t = useTranslations(locale);
 		</div>
 	</section>
 
+	<div class="reveal">
 	<Section id="services" eyebrow={t('services.eyebrow')} title={t('services.title')}>
 		<p class="section-lead body-lg">{t('services.lead')}</p>
 		<ol class="service-list">
@@ -58,7 +60,9 @@ const t = useTranslations(locale);
 			}
 		</ol>
 	</Section>
+	</div>
 
+	<div class="reveal">
 	<Section id="works" eyebrow={t('works.eyebrow')} title={t('works.title')} muted>
 		<p class="section-lead body-lg">{t('works.lead')}</p>
 		<div class="case-list">
@@ -90,7 +94,9 @@ const t = useTranslations(locale);
 			}
 		</div>
 	</Section>
+	</div>
 
+	<div class="reveal">
 	<Section id="process" eyebrow={t('process.eyebrow')} title={t('process.title')}>
 		<p class="section-lead body-lg">{t('process.lead')}</p>
 		<ol class="process-list">
@@ -105,7 +111,9 @@ const t = useTranslations(locale);
 			}
 		</ol>
 	</Section>
+	</div>
 
+	<div class="reveal">
 	<Section id="profile" eyebrow={t('profile.eyebrow')} title={t('profile.title')} muted>
 		<p class="section-lead body-lg">{t('profile.lead')}</p>
 		<ol class="career-list">
@@ -122,15 +130,29 @@ const t = useTranslations(locale);
 			}
 		</ol>
 	</Section>
+	</div>
 
+	<div class="reveal">
 	<Section id="tech" eyebrow={t('tech.eyebrow')} title={t('tech.title')}>
 		<p class="section-lead body-lg">{t('tech.lead')}</p>
 		<ul class="tech-list">
-			{TECH_AREAS[locale].map((item) => <li class="tech-item body-sm">{item}</li>)}
+			{
+				TECH_AREAS.map((item) => (
+					<li class="tech-item body-sm">
+						<TechIcon id={item.id} />
+						<span>{item.label[locale]}</span>
+					</li>
+				))
+			}
 		</ul>
+		<a class="tech-github body-sm" href={SITE.githubUrl} rel="noopener noreferrer" target="_blank">
+			<TechIcon id="github" />
+			<span>{t('tech.github')}</span>
+		</a>
 	</Section>
+	</div>
 
-	<section class="contact" id="contact">
+	<section class="contact reveal" id="contact">
 		<div class="container">
 			<p class="eyebrow">{t('contact.eyebrow')}</p>
 			<h2 class="display-md contact-title">{t('contact.title')}</h2>
@@ -153,7 +175,7 @@ const t = useTranslations(locale);
 
 	.hero-inner {
 		display: grid;
-		grid-template-columns: 1.15fr 0.85fr;
+		grid-template-columns: 1fr 1.05fr;
 		gap: var(--space-xxl);
 		align-items: start;
 	}
@@ -278,16 +300,38 @@ const t = useTranslations(locale);
 	}
 
 	.tech-list {
-		display: flex;
-		flex-wrap: wrap;
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
 		gap: var(--space-sm);
 	}
 
 	.tech-item {
-		padding: var(--space-xs) var(--space-sm);
+		display: flex;
+		align-items: center;
+		gap: var(--space-sm);
+		min-height: 52px;
+		padding: var(--space-sm);
 		border: 1px solid var(--color-hairline);
 		background: var(--color-surface-1);
 		color: var(--color-ink);
+	}
+
+	.tech-item:hover {
+		border-color: var(--color-primary);
+	}
+
+	.tech-github {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-xs);
+		margin-top: var(--space-lg);
+		color: var(--color-ink-muted);
+		border-bottom: 1px solid transparent;
+	}
+
+	.tech-github:hover {
+		color: var(--color-ink);
+		border-bottom-color: var(--color-primary);
 	}
 
 	.contact {
@@ -323,8 +367,13 @@ const t = useTranslations(locale);
 		.hero-inner,
 		.case-item,
 		.process-item,
-		.career-item {
+		.career-item,
+		.tech-list {
 			grid-template-columns: 1fr;
+		}
+
+		.tech-list {
+			grid-template-columns: repeat(2, 1fr);
 		}
 
 		.process-item {

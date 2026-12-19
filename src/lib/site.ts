@@ -18,9 +18,9 @@ export const SITE = {
 	/** 名（漢字） */
 	givenKanji: '僚',
 	/** GitHub プロフィール URL（コード・活動履歴。公開情報） */
-	githubUrl: 'https://github.com/[REDACTED]', // pragma: allowlist secret
+	githubUrl: 'https://github.com/osanai1004', // pragma: allowlist secret
 	/** GitHub ユーザー名（表示用・公開情報） */
-	githubUser: '[REDACTED]', // pragma: allowlist secret
+	githubUser: 'osanai1004', // pragma: allowlist secret
 	/** OGP（URL共有プレビュー）画像 */
 	ogImagePath: '/images/og.png',
 	/** 公式LINE（受託相談の主窓口） */

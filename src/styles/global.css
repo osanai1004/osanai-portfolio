@@ -168,11 +168,31 @@ ol {
 
 .button-secondary:hover {
 	background-color: var(--color-surface-1);
+	border-color: var(--color-primary);
+}
+
+html[data-reveal='on'] .reveal {
+	opacity: 0;
+	transform: translateY(10px);
+	transition:
+		opacity 0.45s ease,
+		transform 0.45s ease;
+}
+
+html[data-reveal='on'] .reveal.is-visible {
+	opacity: 1;
+	transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
 	html[data-scroll-behavior='smooth'] {
 		scroll-behavior: auto;
+	}
+
+	html[data-reveal='on'] .reveal {
+		opacity: 1;
+		transform: none;
+		transition: none;
 	}
 }
 

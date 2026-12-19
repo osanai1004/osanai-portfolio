@@ -72,16 +72,16 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
 			en: 'Development and product delivery for a hiring and matching platform',
 		},
 		problem: {
-			ja: '求職者と求人の情報が分かれ、選考の進み具合を関係者が同じ目線で追いにくい状態でした。',
+			ja: '求職者と求人の情報が分かれ、選考の進み具合を関係者が同じ目線で追いにくい状態。',
 			en: 'Candidate and job data lived apart, so stakeholders could not follow hiring progress from the same view.',
 		},
 		role: {
-			ja: '一覧と進捗管理の画面設計・開発、およびプロダクト推進を担当しました。',
-			en: 'I designed and built list and progress screens, and drove product delivery.',
+			ja: '一覧と進捗管理の画面設計・開発、およびプロダクト推進を担当。',
+			en: 'Designed and built list and progress screens, and drove product delivery.',
 		},
 		outcome: {
-			ja: '求職者・求人・選考状況を一覧で確認できる管理画面として、日常業務で使えるところまで整えました。',
-			en: 'The result was an admin view where candidates, jobs, and hiring status could be checked in daily work.',
+			ja: '求職者・求人・選考状況を一覧で確認できる管理画面として、日常業務で使える状態まで整備。',
+			en: 'Delivered an admin view where candidates, jobs, and hiring status can be checked in daily work.',
 		},
 		mockLabel: {
 			ja: '求職者・求人の一覧と進捗管理画面の匿名モック',
@@ -95,16 +95,16 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
 			en: 'Design, development, and maintenance of a ticket resale operations system',
 		},
 		problem: {
-			ja: '出品、在庫、精算の状況が担当者ごとに分散し、確認と引き継ぎに手間がかかっていました。',
+			ja: '出品、在庫、精算の状況が担当者ごとに分散し、確認と引き継ぎに手間がかかる状態。',
 			en: 'Listing, inventory, and settlement status were split across people, which slowed checks and handovers.',
 		},
 		role: {
-			ja: '出品・在庫・精算を扱う管理システムの設計、開発、保守を担当しました。',
-			en: 'I designed, built, and maintained the admin system for listings, inventory, and settlement.',
+			ja: '出品・在庫・精算を扱う管理システムの設計、開発、保守を担当。',
+			en: 'Designed, built, and maintained the admin system for listings, inventory, and settlement.',
 		},
 		outcome: {
-			ja: '業務の流れに沿って状況を追える管理画面として、運用と改修を継続できる状態にしました。',
-			en: 'The system made it possible to follow the workflow and keep operating and improving it.',
+			ja: '業務の流れに沿って状況を追える管理画面として、運用と改修を継続できる状態を構築。',
+			en: 'Built a workflow view that can be operated and improved over time.',
 		},
 		mockLabel: {
 			ja: '出品・在庫・精算管理画面の匿名モック',
@@ -118,16 +118,16 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
 			en: 'Corporate site and landing page production, measurement, and LINE inquiry flow',
 		},
 		problem: {
-			ja: 'サイトを公開しても、問い合わせまでの導線と、検索・計測の土台が揃っていない状態でした。',
+			ja: 'サイトを公開しても、問い合わせまでの導線と、検索・計測の土台が揃っていない状態。',
 			en: 'The site could be published, but inquiry paths and the search/measurement foundation were incomplete.',
 		},
 		role: {
-			ja: 'LP構成、Search Console / GA4 の計測、公式LINEへの相談導線の設計と実装を担当しました。',
-			en: 'I designed and implemented the page structure, Search Console / GA4 measurement, and the official LINE inquiry path.',
+			ja: 'LP構成、Search Console / GA4 の計測、公式LINEへの相談導線の設計と実装を担当。',
+			en: 'Designed and implemented the page structure, Search Console / GA4 measurement, and the official LINE inquiry path.',
 		},
 		outcome: {
-			ja: '訪問者が内容を読み、相談まで進める導線と、計測できる土台を整えました。',
-			en: 'Visitors could read the offer and reach an inquiry path, with measurement in place.',
+			ja: '訪問者が内容を読み、相談まで進める導線と、計測できる土台を整備。',
+			en: 'Put inquiry paths and measurement in place so visitors can read the offer and reach contact.',
 		},
 		mockLabel: {
 			ja: 'LP構成・計測・公式LINE導線の匿名モック',
@@ -141,16 +141,16 @@ export const CASE_STUDIES: readonly CaseStudy[] = [
 			en: 'Internal ICT management, security governance, and development operations',
 		},
 		problem: {
-			ja: 'IT資産や権限の所在が台帳と運用で揃っておらず、開発組織の進行も属人化しやすい状態でした。',
+			ja: 'IT資産や権限の所在が台帳と運用で揃っておらず、開発組織の進行も属人化しやすい状態。',
 			en: 'IT assets and access were not aligned in ledgers and operations, and delivery depended too much on individuals.',
 		},
 		role: {
-			ja: 'IT資産・権限管理の台帳整備、運用フロー、開発組織の運営を担当しました。',
-			en: 'I maintained IT asset and access ledgers, operating flows, and development-team operations.',
+			ja: 'IT資産・権限管理の台帳整備、運用フロー、開発組織の運営を担当。',
+			en: 'Maintained IT asset and access ledgers, operating flows, and development-team operations.',
 		},
 		outcome: {
-			ja: '誰が何を使えるかを確認できる台帳と、申請から権限変更までの運用の型を整えました。',
-			en: 'The result was a ledger of who can use what, plus a repeatable flow from request to access change.',
+			ja: '誰が何を使えるかを確認できる台帳と、申請から権限変更までの運用の型を整備。',
+			en: 'Established a ledger of who can use what, plus a repeatable flow from request to access change.',
 		},
 		mockLabel: {
 			ja: 'IT資産・権限管理台帳と運用フローの匿名モック',

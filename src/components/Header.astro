@@ -2,6 +2,7 @@
 import { SITE, type Locale } from '../lib/site';
 import { useTranslations } from '../lib/i18n/ui';
 import PersonName from './PersonName.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
 	locale: Locale;
@@ -27,6 +28,7 @@ const navItems = [
 			{navItems.map((item) => <a class="nav-link body-sm" href={item.href}>{item.label}</a>)}
 		</nav>
 		<div class="actions">
+			<ThemeToggle locale={locale} />
 			<a class="button-primary header-cta" href={SITE.lineUrl} rel="noopener noreferrer" target="_blank">
 				{t('nav.cta')}
 			</a>
@@ -75,10 +77,12 @@ const navItems = [
 
 	.nav-link {
 		color: var(--color-ink-muted);
+		border-bottom: 1px solid transparent;
 	}
 
 	.nav-link:hover {
 		color: var(--color-ink);
+		border-bottom-color: var(--color-primary);
 	}
 
 	.actions {
@@ -105,6 +109,11 @@ const navItems = [
 		border: 1px solid var(--color-hairline-strong);
 		cursor: pointer;
 		list-style: none;
+	}
+
+	.menu-toggle:hover {
+		border-color: var(--color-primary);
+		color: var(--color-primary);
 	}
 
 	.menu-toggle::-webkit-details-marker {
@@ -138,13 +147,3 @@ const navItems = [
 		}
 	}
 </style>
-
-<script>
-	document.querySelectorAll<HTMLDetailsElement>('details.menu').forEach((menu) => {
-		menu.querySelectorAll('a').forEach((link) => {
-			link.addEventListener('click', () => {
-				menu.open = false;
-			});
-		});
-	});
-</script>

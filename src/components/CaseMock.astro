@@ -10,146 +10,209 @@ interface Props {
 
 const { locale, study } = Astro.props;
 const t = useTranslations(locale);
+
+const title =
+	study.id === 'recruit'
+		? t('mock.recruit.title')
+		: study.id === 'resale'
+			? t('mock.resale.title')
+			: study.id === 'lp'
+				? t('mock.lp.title')
+				: t('mock.ict.title');
 ---
 
-<figure class="mock" aria-label={study.mockLabel[locale]}>
-	<div class="mock-bar">
-		<p class="mock-title">
-			{
-				study.id === 'recruit'
-					? t('mock.recruit.title')
-					: study.id === 'resale'
-						? t('mock.resale.title')
-						: study.id === 'lp'
-							? t('mock.lp.title')
-							: t('mock.ict.title')
-			}
-		</p>
+<figure class="mock" data-mock={study.id} aria-label={study.mockLabel[locale]}>
+	<div class="mock-chrome">
+		<div class="mock-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+		<p class="mock-chrome-title">{title}</p>
+		<p class="mock-chrome-meta">{t('mock.chrome.meta')}</p>
 	</div>
-	<div class="mock-main">
-		{
-			study.id === 'recruit' && (
-				<>
-					<div class="mock-tabs" aria-hidden="true">
-						<span class="is-active">{t('mock.recruit.tab.candidates')}</span>
-						<span>{t('mock.recruit.tab.jobs')}</span>
+
+	{
+		study.id === 'recruit' && (
+			<>
+				<div class="mock-toolbar">
+					<button class="mock-tab is-active" type="button" data-tab="candidates" aria-selected="true">{t('mock.recruit.tab.candidates')}</button>
+					<button class="mock-tab" type="button" data-tab="pipeline" aria-selected="false">{t('mock.recruit.tab.pipeline')}</button>
+				</div>
+				<div class="mock-main">
+					<div data-panel="candidates">
+						<table class="mock-table">
+							<thead>
+								<tr>
+									<th>{t('mock.recruit.col.name')}</th>
+									<th>{t('mock.recruit.col.job')}</th>
+									<th>{t('mock.recruit.col.stage')}</th>
+									<th class="num">{t('mock.recruit.col.score')}</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td>{t('mock.recruit.row1')}</td>
+									<td>{t('mock.recruit.job1')}</td>
+									<td><span class="mock-status mock-status-wait">{t('mock.recruit.stage1')}</span></td>
+									<td class="num">82</td>
+								</tr>
+								<tr>
+									<td>{t('mock.recruit.row2')}</td>
+									<td>{t('mock.recruit.job2')}</td>
+									<td><span class="mock-status mock-status-open">{t('mock.recruit.stage2')}</span></td>
+									<td class="num">76</td>
+								</tr>
+								<tr>
+									<td>{t('mock.recruit.row3')}</td>
+									<td>{t('mock.recruit.job1')}</td>
+									<td><span class="mock-status mock-status-done">{t('mock.recruit.stage3')}</span></td>
+									<td class="num">91</td>
+								</tr>
+								<tr>
+									<td>{t('mock.recruit.row4')}</td>
+									<td>{t('mock.recruit.job2')}</td>
+									<td><span class="mock-status mock-status-open">{t('mock.recruit.stage2')}</span></td>
+									<td class="num">69</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<div data-panel="pipeline" hidden>
+						<div class="mock-meter"><span>{t('mock.recruit.stage1')}</span><div class="mock-meter-track"><div class="mock-meter-fill w-72"></div></div><span>18</span></div>
+						<div class="mock-meter"><span>{t('mock.recruit.stage2')}</span><div class="mock-meter-track"><div class="mock-meter-fill w-42"></div></div><span>9</span></div>
+						<div class="mock-meter"><span>{t('mock.recruit.stage3')}</span><div class="mock-meter-track"><div class="mock-meter-fill w-28"></div></div><span>4</span></div>
+						<table class="mock-table">
+							<thead>
+								<tr>
+									<th>{t('mock.recruit.col.name')}</th>
+									<th>{t('mock.recruit.col.stage')}</th>
+									<th>{t('mock.recruit.col.next')}</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr><td>{t('mock.recruit.row2')}</td><td>{t('mock.recruit.stage2')}</td><td>{t('mock.recruit.next1')}</td></tr>
+								<tr><td>{t('mock.recruit.row4')}</td><td>{t('mock.recruit.stage2')}</td><td>{t('mock.recruit.next2')}</td></tr>
+								<tr><td>{t('mock.recruit.row3')}</td><td>{t('mock.recruit.stage3')}</td><td>{t('mock.recruit.next3')}</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</>
+		)
+	}
+
+	{
+		study.id === 'resale' && (
+			<div class="mock-main">
+				<div class="mock-kpis">
+					<div class="mock-kpi"><span>{t('mock.resale.kpi.listed')}</span><strong>46</strong></div>
+					<div class="mock-kpi"><span>{t('mock.resale.kpi.stock')}</span><strong>128</strong></div>
+					<div class="mock-kpi"><span>{t('mock.resale.kpi.settle')}</span><strong>9</strong></div>
+				</div>
+				<div class="mock-toolbar">
+					<button class="mock-tab is-active" type="button" data-tab="list" aria-selected="true">{t('mock.resale.tab.list')}</button>
+					<button class="mock-tab" type="button" data-tab="trend" aria-selected="false">{t('mock.resale.tab.trend')}</button>
+				</div>
+				<div data-panel="list">
+					<div class="mock-filters">
+						<button class="mock-filter is-active" type="button" data-filter="all" aria-pressed="true">{t('mock.filter.all')}</button>
+						<button class="mock-filter" type="button" data-filter="wait" aria-pressed="false">{t('mock.resale.settle1')}</button>
+						<button class="mock-filter" type="button" data-filter="done" aria-pressed="false">{t('mock.resale.settle2')}</button>
+						<button class="mock-filter" type="button" data-filter="open" aria-pressed="false">{t('mock.resale.settle3')}</button>
 					</div>
 					<table class="mock-table">
 						<thead>
 							<tr>
-								<th>{t('mock.recruit.col.name')}</th>
-								<th>{t('mock.recruit.col.job')}</th>
-								<th>{t('mock.recruit.col.stage')}</th>
+								<th>{t('mock.resale.col.listing')}</th>
+								<th class="num">{t('mock.resale.col.stock')}</th>
+								<th>{t('mock.resale.col.settle')}</th>
 							</tr>
 						</thead>
 						<tbody>
-							<tr>
-								<td>{t('mock.recruit.row1')}</td>
-								<td>{t('mock.recruit.job1')}</td>
-								<td>{t('mock.recruit.stage1')}</td>
-							</tr>
-							<tr>
-								<td>{t('mock.recruit.row2')}</td>
-								<td>{t('mock.recruit.job2')}</td>
-								<td>{t('mock.recruit.stage2')}</td>
-							</tr>
-							<tr>
-								<td>{t('mock.recruit.row3')}</td>
-								<td>{t('mock.recruit.job1')}</td>
-								<td>{t('mock.recruit.stage3')}</td>
-							</tr>
+							<tr data-status="wait"><td>{t('mock.resale.row1')}</td><td class="num">2</td><td><span class="mock-status mock-status-wait">{t('mock.resale.settle1')}</span></td></tr>
+							<tr data-status="done"><td>{t('mock.resale.row2')}</td><td class="num">0</td><td><span class="mock-status mock-status-done">{t('mock.resale.settle2')}</span></td></tr>
+							<tr data-status="open"><td>{t('mock.resale.row3')}</td><td class="num">5</td><td><span class="mock-status mock-status-open">{t('mock.resale.settle3')}</span></td></tr>
+							<tr data-status="wait"><td>{t('mock.resale.row4')}</td><td class="num">3</td><td><span class="mock-status mock-status-wait">{t('mock.resale.settle1')}</span></td></tr>
 						</tbody>
 					</table>
-				</>
-			)
-		}
-		{
-			study.id === 'resale' && (
+				</div>
+				<div data-panel="trend" hidden>
+					<div class="mock-bars" aria-hidden="true">
+						<div class="mock-bar-col"><i class="h-32"></i>04</div>
+						<div class="mock-bar-col"><i class="h-44"></i>05</div>
+						<div class="mock-bar-col"><i class="h-52"></i>06</div>
+						<div class="mock-bar-col"><i class="h-72"></i>07</div>
+						<div class="mock-bar-col"><i class="h-60"></i>08</div>
+						<div class="mock-bar-col"><i class="h-88"></i>09</div>
+					</div>
+				</div>
+			</div>
+		)
+	}
+
+	{
+		study.id === 'lp' && (
+			<>
+				<div class="mock-toolbar">
+					<button class="mock-tab is-active" type="button" data-tab="preview" aria-selected="true">{t('mock.lp.tab.preview')}</button>
+					<button class="mock-tab" type="button" data-tab="measure" aria-selected="false">{t('mock.lp.tab.measure')}</button>
+				</div>
+				<div class="mock-main">
+					<div data-panel="preview">
+						<div class="mock-lp-preview">
+							<div class="mock-lp-hero">
+								<p>{t('mock.lp.hero')}</p>
+								<span class="mock-lp-cta">{t('mock.lp.cta')}</span>
+							</div>
+							<div class="mock-lp-row">
+								<div class="mock-lp-card">{t('mock.lp.card1')}</div>
+								<div class="mock-lp-card">{t('mock.lp.card2')}</div>
+							</div>
+						</div>
+					</div>
+					<div data-panel="measure" hidden>
+						<div class="mock-metrics">
+							<div class="mock-metric"><span>{t('mock.lp.gsc')} / {t('mock.lp.impr')}</span><strong>12,480</strong></div>
+							<div class="mock-metric"><span>{t('mock.lp.gsc')} / {t('mock.lp.clicks')}</span><strong>386</strong></div>
+							<div class="mock-metric"><span>{t('mock.lp.ctr')}</span><strong>3.1%</strong></div>
+							<div class="mock-metric"><span>{t('mock.lp.cv')}</span><strong>24</strong></div>
+						</div>
+						<p class="mock-flow">{t('mock.lp.flow')}</p>
+					</div>
+				</div>
+			</>
+		)
+	}
+
+	{
+		study.id === 'ict' && (
+			<div class="mock-main">
+				<div class="mock-kpis">
+					<div class="mock-kpi"><span>{t('mock.ict.kpi.assets')}</span><strong>64</strong></div>
+					<div class="mock-kpi"><span>{t('mock.ict.kpi.saas')}</span><strong>18</strong></div>
+					<div class="mock-kpi"><span>{t('mock.ict.kpi.audit')}</span><strong>3</strong></div>
+				</div>
+				<div class="mock-filters">
+					<button class="mock-filter is-active" type="button" data-filter="all" aria-pressed="true">{t('mock.filter.all')}</button>
+					<button class="mock-filter" type="button" data-filter="done" aria-pressed="false">{t('mock.ict.status.ok')}</button>
+					<button class="mock-filter" type="button" data-filter="wait" aria-pressed="false">{t('mock.ict.status.wait')}</button>
+					<button class="mock-filter" type="button" data-filter="open" aria-pressed="false">{t('mock.ict.status.review')}</button>
+				</div>
 				<table class="mock-table">
 					<thead>
 						<tr>
-							<th>{t('mock.resale.col.listing')}</th>
-							<th>{t('mock.resale.col.stock')}</th>
-							<th>{t('mock.resale.col.settle')}</th>
+							<th>{t('mock.ict.col.asset')}</th>
+							<th>{t('mock.ict.col.user')}</th>
+							<th>{t('mock.ict.col.access')}</th>
+							<th>{t('mock.ict.col.check')}</th>
 						</tr>
 					</thead>
 					<tbody>
-						<tr>
-							<td>{t('mock.resale.row1')}</td>
-							<td>{t('mock.resale.stock1')}</td>
-							<td>{t('mock.resale.settle1')}</td>
-						</tr>
-						<tr>
-							<td>{t('mock.resale.row2')}</td>
-							<td>{t('mock.resale.stock2')}</td>
-							<td>{t('mock.resale.settle2')}</td>
-						</tr>
-						<tr>
-							<td>{t('mock.resale.row3')}</td>
-							<td>{t('mock.resale.stock3')}</td>
-							<td>{t('mock.resale.settle3')}</td>
-						</tr>
+						<tr data-status="done"><td>{t('mock.ict.row1')}</td><td>{t('mock.ict.user1')}</td><td>{t('mock.ict.access1')}</td><td><span class="mock-status mock-status-done">{t('mock.ict.status.ok')}</span></td></tr>
+						<tr data-status="wait"><td>{t('mock.ict.row2')}</td><td>{t('mock.ict.user2')}</td><td>{t('mock.ict.access2')}</td><td><span class="mock-status mock-status-wait">{t('mock.ict.status.wait')}</span></td></tr>
+						<tr data-status="open"><td>{t('mock.ict.row3')}</td><td>{t('mock.ict.user1')}</td><td>{t('mock.ict.access2')}</td><td><span class="mock-status mock-status-open">{t('mock.ict.status.review')}</span></td></tr>
+						<tr data-status="done"><td>{t('mock.ict.row4')}</td><td>{t('mock.ict.user2')}</td><td>{t('mock.ict.access1')}</td><td><span class="mock-status mock-status-done">{t('mock.ict.status.ok')}</span></td></tr>
 					</tbody>
 				</table>
-			)
-		}
-		{
-			study.id === 'lp' && (
-				<div class="mock-lp">
-					<div class="mock-lp-hero">
-						<p>{t('mock.lp.hero')}</p>
-						<span class="mock-lp-cta">{t('mock.lp.cta')}</span>
-					</div>
-					<p class="caption">{t('mock.lp.measure')}</p>
-					<div class="mock-metrics">
-						<div class="mock-metric">
-							<strong>{t('mock.lp.gsc')}</strong>
-							{t('mock.lp.measureValue')}
-						</div>
-						<div class="mock-metric">
-							<strong>{t('mock.lp.ga4')}</strong>
-							{t('mock.lp.measureValue')}
-						</div>
-						<div class="mock-metric">
-							<strong>{t('mock.lp.schema')}</strong>
-							{t('mock.lp.schemaValue')}
-						</div>
-					</div>
-				</div>
-			)
-		}
-		{
-			study.id === 'ict' && (
-				<>
-					<table class="mock-table">
-						<thead>
-							<tr>
-								<th>{t('mock.ict.col.asset')}</th>
-								<th>{t('mock.ict.col.user')}</th>
-								<th>{t('mock.ict.col.access')}</th>
-							</tr>
-						</thead>
-						<tbody>
-							<tr>
-								<td>{t('mock.ict.row1')}</td>
-								<td>{t('mock.ict.user1')}</td>
-								<td>{t('mock.ict.access1')}</td>
-							</tr>
-							<tr>
-								<td>{t('mock.ict.row2')}</td>
-								<td>{t('mock.ict.user2')}</td>
-								<td>{t('mock.ict.access2')}</td>
-							</tr>
-							<tr>
-								<td>{t('mock.ict.row3')}</td>
-								<td>{t('mock.ict.user1')}</td>
-								<td>{t('mock.ict.access2')}</td>
-							</tr>
-						</tbody>
-					</table>
-					<p class="mock-flow">{t('mock.ict.flow')}</p>
-				</>
-			)
-		}
-	</div>
+				<p class="mock-flow">{t('mock.ict.flow')}</p>
+			</div>
+		)
+	}
 </figure>

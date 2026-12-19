@@ -2,7 +2,7 @@
  * Design tokens — デジタル庁デザインシステム基準
  * 出典: https://design.digital.go.jp/
  *
- * ライトテーマを既定とする。色は白・薄いグレー・濃紺テキスト・青の差し色に限定する。
+ * ライトを既定とする。ダークは深いスレートと青の差し色のみ。
  * 角丸は小さく抑え、影・ぼかし・グラデーションは使わない。
  */
 
@@ -26,6 +26,16 @@
 	--color-ink-muted: #475569;
 	--color-ink-subtle: #475569;
 	--color-ink-tertiary: #64748b;
+
+	/* ---- Status（青・緑・スレート） ---- */
+	--color-status-open: #1d4ed8;
+	--color-status-open-bg: #eff6ff;
+	--color-status-wait: #475569;
+	--color-status-wait-bg: #f1f5f9;
+	--color-status-done: #166534;
+	--color-status-done-bg: #f0fdf4;
+	--color-meter: #1d4ed8;
+	--color-meter-track: #e2e8f0;
 
 	/* ---- Typography ---- */
 	--font-sans: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
@@ -70,4 +80,34 @@
 	--nav-height: 64px;
 
 	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	--color-primary: #3b82f6;
+	--color-on-primary: #0b1120;
+	--color-primary-hover: #60a5fa;
+	--color-primary-focus: #60a5fa;
+
+	--color-canvas: #0b1120;
+	--color-surface-1: #111827;
+	--color-surface-2: #1e293b;
+	--color-surface-3: #334155;
+	--color-hairline: #1e293b;
+	--color-hairline-strong: #475569;
+
+	--color-ink: #f8fafc;
+	--color-ink-muted: #cbd5e1;
+	--color-ink-subtle: #cbd5e1;
+	--color-ink-tertiary: #94a3b8;
+
+	--color-status-open: #60a5fa;
+	--color-status-open-bg: #1e293b;
+	--color-status-wait: #cbd5e1;
+	--color-status-wait-bg: #1e293b;
+	--color-status-done: #86efac;
+	--color-status-done-bg: #1e293b;
+	--color-meter: #60a5fa;
+	--color-meter-track: #1e293b;
+
+	color-scheme: dark;
 }
