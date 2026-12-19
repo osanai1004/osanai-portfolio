@@ -5,7 +5,7 @@ export const ui = {
 	ja: {
 		'meta.title': `${SITE.nameJa}｜受託開発・Web制作`,
 		'meta.description':
-			'事業会社で開発組織のリード、プロダクト推進、社内ICT統括を担当しながら、Web制作と業務アプリ開発を受託しています。要件定義から動く試作品、公開・保守まで対応します。',
+			'大手企業グループのテック事業会社で開発組織のリード、プロダクト推進、社内ICT統括を担当しながら、Web制作と業務アプリ開発を受託しています。要件定義から動く試作品、公開・保守まで対応します。',
 		'meta.ogAlt': `${SITE.nameJa}｜受託開発・Web制作のご相談`,
 		'nav.services': 'できること',
 		'nav.works': '実績',
@@ -65,7 +65,7 @@ export const ui = {
 		'hero.title.line2': '動く試作品から',
 		'hero.title.line3': '使える形へ',
 		'hero.lead':
-			'事業会社にて開発組織のリード・プロダクト推進・社内ICT統括を担当しながら、個人でもWeb制作・業務アプリ開発を受託しています。要件を伺い、実際に触れるWebの試作品で認識を合わせてから、コーポレートサイト・LPから業務Webアプリまで一貫して対応します。',
+			'大手企業グループのテック事業会社にて開発組織のリード・プロダクト推進・社内ICT統括を担当しながら、個人でもWeb制作・業務アプリ開発を受託しています。要件を伺い、実際に触れるWebの試作品で認識を合わせてから、コーポレートサイト・LPから業務Webアプリまで一貫して対応します。',
 		'hero.cta.line': '公式LINEで相談する',
 		'hero.cta.works': '実績を見る',
 		'hero.mock.label': '支援領域マップ',
@@ -132,7 +132,7 @@ export const ui = {
 		'profile.imageAlt': 'デスクで作業するキャラクターのイラスト',
 		'profile.stance': '立ち位置',
 		'profile.stanceBody':
-			'事業会社にて開発組織のリード・プロダクト推進・社内ICT統括を担当しながら、個人でもWeb制作・業務アプリ開発を受託しています。',
+			'大手企業グループのテック事業会社にて開発組織のリード・プロダクト推進・社内ICT統括を担当しながら、個人でもWeb制作・業務アプリ開発を受託しています。',
 		'profile.career': '経歴の流れ',
 		'profile.strengths': '強み・スタンス',
 		'profile.github': 'GitHub',
@@ -219,7 +219,7 @@ export const ui = {
 	en: {
 		'meta.title': `${SITE.nameEn} | Contract development and web production`,
 		'meta.description':
-			'I lead development, product delivery, and internal ICT at an operating company, and independently take on web production and business app work. From requirements to a working mock, launch, and maintenance.',
+			'I lead development, product delivery, and internal ICT at a tech company within a major enterprise group, and independently take on web production and business app work. From requirements to a working mock, launch, and maintenance.',
 		'meta.ogAlt': `${SITE.nameEn} | Contract development and web production`,
 		'nav.services': 'Services',
 		'nav.works': 'Work',
@@ -279,7 +279,7 @@ export const ui = {
 		'hero.title.line2': 'from a working prototype',
 		'hero.title.line3': 'to something usable',
 		'hero.lead':
-			'I lead development, product delivery, and internal ICT at an operating company, and independently take on web production and business app work. After hearing the requirement, we align on a working web mock, then I cover corporate sites, landing pages, and business web apps.',
+			'I lead development, product delivery, and internal ICT at a tech company within a major enterprise group, and independently take on web production and business app work. After hearing the requirement, we align on a working web mock, then I cover corporate sites, landing pages, and business web apps.',
 		'hero.cta.line': 'Consult on official LINE',
 		'hero.cta.works': 'See work',
 		'hero.mock.label': 'Support domain map',
@@ -342,11 +342,11 @@ export const ui = {
 		'profile.eyebrow': 'Profile',
 		'profile.title': 'Profile and background',
 		'profile.lead':
-			'I spent seven years in sales, aligning requirements with executives and operators. I then expanded into development, product delivery, development leadership, and internal ICT. I now take on independent web production and business app work alongside that operating-company role.',
+			'I spent seven years in sales, aligning requirements with executives and operators. I then expanded into development, product delivery, development leadership, and internal ICT. I now take on independent web production and business app work alongside that role at a tech company within a major enterprise group.',
 		'profile.imageAlt': 'Illustration of a character working at a desk',
 		'profile.stance': 'Position',
 		'profile.stanceBody':
-			'I lead development, product delivery, and internal ICT at an operating company, and independently take on web production and business app work.',
+			'I lead development, product delivery, and internal ICT at a tech company within a major enterprise group, and independently take on web production and business app work.',
 		'profile.career': 'Career path',
 		'profile.strengths': 'Strengths and stance',
 		'profile.github': 'GitHub',

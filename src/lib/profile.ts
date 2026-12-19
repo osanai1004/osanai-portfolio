@@ -42,8 +42,8 @@ export const CAREER: readonly CareerItem[] = [
 			en: ['Development leadership', 'product delivery', 'internal ICT'],
 		},
 		desc: {
-			ja: '事業会社で開発の進行、プロダクトの推進、社内ICTとセキュリティ統制を担当しながら、個人でも受託しています。',
-			en: 'At an operating company I lead development, product delivery, and internal ICT, and also take on independent client work.',
+			ja: '大手企業グループのテック事業会社で開発の進行、プロダクトの推進、社内ICTとセキュリティ統制を担当しながら、個人でも受託しています。',
+			en: 'At a tech company within a major enterprise group I lead development, product delivery, and internal ICT, and also take on independent client work.',
 		},
 	},
 ];
