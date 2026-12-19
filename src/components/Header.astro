@@ -38,6 +38,9 @@ const navItems = [
 				<summary class="menu-toggle body-sm">{t('nav.menu')}</summary>
 				<nav class="menu-panel" aria-label="Main">
 					{navItems.map((item) => <a class="nav-link body-sm" href={item.href}>{item.label}</a>)}
+					<a class="button-primary menu-cta" href={SITE.lineUrl} rel="noopener noreferrer" target="_blank">
+						{t('nav.cta')}
+					</a>
 				</nav>
 			</details>
 		</div>
@@ -135,6 +138,12 @@ const navItems = [
 		padding: var(--space-md);
 		background: var(--color-canvas);
 		border: 1px solid var(--color-hairline-strong);
+	}
+
+	.menu-cta {
+		margin-top: var(--space-xs);
+		min-height: 40px;
+		white-space: nowrap;
 	}
 
 	@media (max-width: 768px) {
