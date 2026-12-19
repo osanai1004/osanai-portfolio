@@ -8,7 +8,7 @@ export const SITE = {
 	 * タブ・ヘッダー向けの読みやすい表記（日本語圏向け）
 	 * 漢字「僚」は初見で読めないことがあるため、ひらがな表記を併用する
 	 */
-	nameJaReadable: '小山内つかさ',
+	nameJaReadable: '小山内 僚',
 	/** 姓の読み */
 	familyReading: 'おさない',
 	/** 名の読み */
@@ -21,14 +21,12 @@ export const SITE = {
 	githubUrl: 'https://github.com/osanai1004', // pragma: allowlist secret
 	/** GitHub ユーザー名（表示用・公開情報） */
 	githubUser: 'osanai1004', // pragma: allowlist secret
-	/** GitHub アバター（ヘッダー・favicon 用） */
-	avatarPath: '/images/avatar.png',
 	/** OGP（URL共有プレビュー）画像 */
 	ogImagePath: '/images/og.png',
-	/** 所属企業の公式サイト（About の社名リンク） */
-	companyUrl: 'https://www.molcareer.com',
-	/** LinkedIn プロフィール（仕事の問い合わせ先。公開情報） */
-	linkedinUrl: 'https://www.linkedin.com/in/僚-小山内-014754418',
+	/** 公式LINE（受託相談の主窓口） */
+	lineUrl: 'https://line.me/R/ti/p/@631ybpaf',
+	/** 相談用メールアドレス */
+	email: 't.osanai.business@gmail.com',
 } as const;
 
 export const LOCALES = ['ja', 'en'] as const;

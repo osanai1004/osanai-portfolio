@@ -1,58 +1,72 @@
 /*
- * Design tokens — Linear DESIGN.md 正本
- * 出典: https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/linear.app/DESIGN.md
+ * Design tokens — デジタル庁デザインシステム基準
+ * 出典: https://design.digital.go.jp/
  *
- * ダークが既定テーマ（Linear はダーク専用設計のため canonical 値をそのまま使用）。
- * ライトは DESIGN.md の inverse トークン群（inverse-canvas / inverse-surface-* / inverse-ink）
- * から導出し、アクセント（lavender-blue）は共通。
+ * ライトを既定とする。ダークは深いスレートと青の差し色のみ。
+ * 角丸は小さく抑え、影・ぼかし・グラデーションは使わない。
  */
 
 :root {
-	/* ---- Accent（テーマ共通） ---- */
-	--color-primary: #5e6ad2;
+	/* ---- Accent（青のみ） ---- */
+	--color-primary: #1d4ed8;
 	--color-on-primary: #ffffff;
-	--color-primary-hover: #828fff;
-	--color-primary-focus: #5e69d1;
-	--color-success: #27a644;
+	--color-primary-hover: #1e40af;
+	--color-primary-focus: #1d4ed8;
 
-	/* ---- Dark（既定） ---- */
-	--color-canvas: #010102;
-	--color-surface-1: #0f1011;
-	--color-surface-2: #141516;
-	--color-surface-3: #18191a;
-	--color-hairline: #23252a;
-	--color-hairline-strong: #34343a;
-	--color-ink: #f7f8f8;
-	--color-ink-muted: #d0d6e0;
-	--color-ink-subtle: #8a8f98;
-	--color-ink-tertiary: #62666d;
+	/* ---- Surfaces ---- */
+	--color-canvas: #ffffff;
+	--color-surface-1: #f8fafc;
+	--color-surface-2: #f1f5f9;
+	--color-surface-3: #e2e8f0;
+	--color-hairline: #cbd5e1;
+	--color-hairline-strong: #64748b;
+
+	/* ---- Text ---- */
+	--color-ink: #0f172a;
+	--color-ink-muted: #475569;
+	--color-ink-subtle: #475569;
+	--color-ink-tertiary: #64748b;
+
+	/* ---- Status（青・緑・スレート） ---- */
+	--color-status-open: #1d4ed8;
+	--color-status-open-bg: #eff6ff;
+	--color-status-wait: #475569;
+	--color-status-wait-bg: #f1f5f9;
+	--color-status-done: #166534;
+	--color-status-done-bg: #f0fdf4;
+	--color-status-teal: #0f766e;
+	--color-status-teal-bg: #f0fdfa;
+	--color-meter: #1d4ed8;
+	--color-meter-track: #e2e8f0;
+	--color-mock-window: #f8fafc;
+	--color-mock-panel: #ffffff;
 
 	/* ---- Typography ---- */
-	--font-sans: 'Inter Variable', 'SF Pro Display', -apple-system, system-ui, 'Segoe UI', Roboto, 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
-	--font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+	--font-sans: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
+	--font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
 
-	--text-display-lg-size: 56px;
-	--text-display-lg-tracking: -1.8px;
-	--text-display-md-size: 40px;
-	--text-display-md-tracking: -1px;
-	--text-headline-size: 28px;
-	--text-headline-tracking: -0.6px;
-	--text-card-title-size: 22px;
-	--text-card-title-tracking: -0.4px;
-	--text-subhead-size: 20px;
+	--text-display-lg-size: 40px;
+	--text-display-lg-tracking: 0;
+	--text-display-md-size: 28px;
+	--text-display-md-tracking: 0;
+	--text-headline-size: 22px;
+	--text-headline-tracking: 0;
+	--text-card-title-size: 20px;
+	--text-card-title-tracking: 0;
+	--text-subhead-size: 18px;
 	--text-body-lg-size: 18px;
 	--text-body-size: 16px;
 	--text-body-sm-size: 14px;
 	--text-caption-size: 12px;
 	--text-eyebrow-size: 13px;
-	--text-eyebrow-tracking: 0.4px;
+	--text-eyebrow-tracking: 0.08em;
 
-	/* ---- Rounded ---- */
-	--rounded-xs: 4px;
-	--rounded-sm: 6px;
-	--rounded-md: 8px;
-	--rounded-lg: 12px;
-	--rounded-xl: 16px;
+	/* ---- Rounded（小さな角丸のみ） ---- */
+	--rounded-xs: 2px;
+	--rounded-sm: 2px;
+	--rounded-md: 4px;
+	--rounded-lg: 4px;
+	--rounded-xl: 4px;
 	--rounded-pill: 9999px;
 
 	/* ---- Spacing（base 4px） ---- */
@@ -63,27 +77,45 @@
 	--space-lg: 24px;
 	--space-xl: 32px;
 	--space-xxl: 48px;
-	--space-section: 96px;
+	--space-section: 80px;
 
 	/* ---- Layout ---- */
-	--content-max-width: 1080px;
-	--nav-height: 56px;
-
-	color-scheme: dark;
-}
-
-/* ---- Light（DESIGN.md の inverse トークンから導出） ---- */
-:root[data-theme='light'] {
-	--color-canvas: #ffffff;
-	--color-surface-1: #f5f6f6;
-	--color-surface-2: #f6f7f7;
-	--color-surface-3: #eceded;
-	--color-hairline: #e4e5e8;
-	--color-hairline-strong: #d0d1d6;
-	--color-ink: #0f1011;
-	--color-ink-muted: #3e4046;
-	--color-ink-subtle: #62666d;
-	--color-ink-tertiary: #8a8f98;
+	--content-max-width: 1120px;
+	--nav-height: 64px;
 
 	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	--color-primary: #3b82f6;
+	--color-on-primary: #0b1120;
+	--color-primary-hover: #60a5fa;
+	--color-primary-focus: #60a5fa;
+
+	--color-canvas: #0b1120;
+	--color-surface-1: #111827;
+	--color-surface-2: #1e293b;
+	--color-surface-3: #334155;
+	--color-hairline: #1e293b;
+	--color-hairline-strong: #475569;
+
+	--color-ink: #f8fafc;
+	--color-ink-muted: #cbd5e1;
+	--color-ink-subtle: #cbd5e1;
+	--color-ink-tertiary: #94a3b8;
+
+	--color-status-open: #60a5fa;
+	--color-status-open-bg: #1e293b;
+	--color-status-wait: #cbd5e1;
+	--color-status-wait-bg: #1e293b;
+	--color-status-done: #86efac;
+	--color-status-done-bg: #1e293b;
+	--color-status-teal: #5eead4;
+	--color-status-teal-bg: #1e293b;
+	--color-meter: #60a5fa;
+	--color-meter-track: #1e293b;
+	--color-mock-window: #0f172a;
+	--color-mock-panel: #111827;
+
+	color-scheme: dark;
 }

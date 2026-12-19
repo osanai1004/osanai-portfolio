@@ -1,25 +1,35 @@
-// テーマ初期化（描画前に実行して FOUC を防ぐ）
-// CSP の script-src 'self' に適合させるため、インラインではなく外部ファイルにしている。
-// Linear デザインはダークが正本のため、既定は常にダーク。
-// ユーザーがトグルで選んだ値（localStorage）だけを優先する。
+// テーマ初期化（描画前）。CSP の script-src 'self' に適合させるため外部ファイル。
+// 優先順位: localStorage > prefers-color-scheme > light（既定）
 (function () {
 	var stored = null;
 	try {
 		stored = localStorage.getItem('theme');
 	} catch (_) {
-		/* localStorage 無効環境では既定（ダーク）を使う */
+		/* localStorage 無効環境では OS 設定へフォールバック */
 	}
-	document.documentElement.dataset.theme = stored === 'light' ? 'light' : 'dark';
 
-	// ヒーローの打鍵演出がある場合、描画前に「全文が一瞬出る」のを防ぐ。
-	// JS 無効時はフラグが付かないので、静的な全文表示のまま残る。
+	var theme = 'light';
+	if (stored === 'light' || stored === 'dark') {
+		theme = stored;
+	} else {
+		try {
+			if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+				theme = 'dark';
+			}
+		} catch (_) {
+			/* matchMedia 非対応時はライト */
+		}
+	}
+
+	document.documentElement.dataset.theme = theme;
+
 	var reduceMotion = false;
 	try {
 		reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	} catch (_) {
-		/* matchMedia 非対応環境では演出を使わない */
+		/* 演出なし */
 	}
 	if (!reduceMotion) {
-		document.documentElement.dataset.terminalMotion = 'on';
+		document.documentElement.dataset.reveal = 'on';
 	}
 })();
