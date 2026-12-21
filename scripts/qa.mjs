@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * ビルド後 HTML のリンク・CTA・主要外部URLを機械検証する。
+ * ビルド後 HTML のリンク・CTA・主要外部URL・OGP を機械検証する。
  * 画面内モック（.mock）と推進図（.gov）の擬似UIは実導線と分けて報告する。
  */
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { dirname, extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -14,6 +15,25 @@ const EXPECTED = {
 	lineUrl: 'https://line.me/R/ti/p/@631ybpaf',
 	email: 't.osanai.business@gmail.com',
 	mailto: 'mailto:t.osanai.business@gmail.com',
+	ogImagePath: '/images/og-card-v2.png',
+	ogDescriptionJa: 'Web制作・業務アプリ開発。要件整理から試作・公開まで一貫対応。',
+	ogDescriptionEn: 'Web design & custom business apps. From discovery and prototypes to launch.',
+};
+
+const MIME = {
+	'.html': 'text/html; charset=utf-8',
+	'.png': 'image/png',
+	'.jpg': 'image/jpeg',
+	'.jpeg': 'image/jpeg',
+	'.webp': 'image/webp',
+	'.svg': 'image/svg+xml',
+	'.ico': 'image/x-icon',
+	'.css': 'text/css; charset=utf-8',
+	'.js': 'text/javascript; charset=utf-8',
+	'.json': 'application/json; charset=utf-8',
+	'.txt': 'text/plain; charset=utf-8',
+	'.woff': 'font/woff',
+	'.woff2': 'font/woff2',
 };
 
 const ROUTES = [
@@ -40,6 +60,7 @@ function readSiteConstants() {
 		lineId: pick('lineId'),
 		email: pick('email'),
 		githubUrl: pick('githubUrl'),
+		ogImagePath: pick('ogImagePath'),
 	};
 }
 
@@ -183,6 +204,135 @@ function checkInlineScripts(html, file, issues) {
 	}
 }
 
+function decodeHtml(value) {
+	if (value == null) return value;
+	return value
+		.replace(/&amp;/g, '&')
+		.replace(/&quot;/g, '"')
+		.replace(/&#39;/g, "'")
+		.replace(/&lt;/g, '<')
+		.replace(/&gt;/g, '>');
+}
+
+function findMetaContent(html, key, value) {
+	const tags = html.match(/<meta\b[^>]*>/gi) || [];
+	for (const tag of tags) {
+		if ((attr(tag, key) || '') === value) return decodeHtml(attr(tag, 'content'));
+	}
+	return null;
+}
+
+function pngSize(buffer) {
+	if (buffer.length < 24) return null;
+	if (buffer.toString('ascii', 1, 4) !== 'PNG') return null;
+	return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+}
+
+function distFileFromUrl(imageUrl) {
+	let pathname = imageUrl;
+	try {
+		pathname = new URL(imageUrl, 'https://osanai-portfolio.vercel.app').pathname;
+	} catch {
+		pathname = imageUrl.split('?')[0].split('#')[0];
+	}
+	return {
+		pathname,
+		disk: join(DIST, pathname.replace(/^\//, '')),
+	};
+}
+
+function startDistServer() {
+	return new Promise((resolve, reject) => {
+		const server = createServer((req, res) => {
+			const requestUrl = new URL(req.url || '/', 'http://127.0.0.1');
+			let pathname = decodeURIComponent(requestUrl.pathname);
+			if (pathname.endsWith('/')) pathname += 'index.html';
+			const disk = join(DIST, pathname.replace(/^\//, ''));
+			if (!disk.startsWith(DIST) || !existsSync(disk) || statSync(disk).isDirectory()) {
+				res.writeHead(404);
+				res.end();
+				return;
+			}
+			res.writeHead(200, { 'content-type': MIME[extname(disk)] || 'application/octet-stream' });
+			createReadStream(disk).pipe(res);
+		});
+		server.on('error', reject);
+		server.listen(0, '127.0.0.1', () => {
+			const address = server.address();
+			resolve({ server, port: address.port });
+		});
+	});
+}
+
+async function checkOpenGraph(html, route, issues, report, port) {
+	const ogTitle = findMetaContent(html, 'property', 'og:title');
+	const ogDescription = findMetaContent(html, 'property', 'og:description');
+	const ogImage = findMetaContent(html, 'property', 'og:image');
+	const metaDescription = findMetaContent(html, 'name', 'description');
+	const twitterDescription = findMetaContent(html, 'name', 'twitter:description');
+	const expectedDescription = route === '/en/' ? EXPECTED.ogDescriptionEn : EXPECTED.ogDescriptionJa;
+
+	if (!ogTitle) issues.push(`${route}: og:title がありません`);
+	if (!ogDescription) issues.push(`${route}: og:description がありません`);
+	if (!ogImage) issues.push(`${route}: og:image がありません`);
+	if (ogDescription && ogDescription !== expectedDescription) {
+		issues.push(`${route}: og:description が期待値と違います (${ogDescription})`);
+	}
+	if (metaDescription !== expectedDescription) {
+		issues.push(`${route}: meta description が期待値と違います (${metaDescription || 'なし'})`);
+	}
+	if (twitterDescription !== expectedDescription) {
+		issues.push(`${route}: twitter:description が期待値と違います (${twitterDescription || 'なし'})`);
+	}
+
+	let imagePath = null;
+	let imageExists = false;
+	let imageStatus = null;
+	let imageSize = null;
+
+	if (ogImage) {
+		const target = distFileFromUrl(ogImage);
+		imagePath = target.pathname;
+		imageExists = existsSync(target.disk);
+		if (!imageExists) {
+			issues.push(`${route}: og:image のファイルが dist/ にありません (${target.pathname})`);
+		} else {
+			const bytes = readFileSync(target.disk);
+			imageSize = pngSize(bytes);
+			if (!imageSize) issues.push(`${route}: og:image が PNG ではありません (${target.pathname})`);
+			else if (imageSize.width !== 1200 || imageSize.height !== 630) {
+				issues.push(`${route}: og:image の寸法が 1200x630 ではありません (${imageSize.width}x${imageSize.height})`);
+			}
+		}
+
+		try {
+			const response = await fetch(`http://127.0.0.1:${port}${target.pathname}`);
+			imageStatus = response.status;
+			if (response.status !== 200) {
+				issues.push(`${route}: og:image が HTTP ${response.status} です (${target.pathname})`);
+			}
+			const contentType = response.headers.get('content-type') || '';
+			if (response.status === 200 && !contentType.startsWith('image/')) {
+				issues.push(`${route}: og:image の Content-Type が画像ではありません (${contentType})`);
+			}
+		} catch (error) {
+			issues.push(`${route}: og:image の HTTP 取得に失敗しました (${error.message})`);
+		}
+	}
+
+	report.og = {
+		title: ogTitle,
+		description: ogDescription,
+		metaDescription,
+		twitterDescription,
+		image: ogImage,
+		imagePath,
+		imageExists,
+		imageStatus,
+		imageSize,
+	};
+}
+
 function checkAssets(html, file, issues) {
 	const urls = [];
 	for (const match of html.matchAll(/\s(?:src|href)\s*=\s*("([^"]*)"|'([^']*)')/gi)) {
@@ -198,7 +348,7 @@ function checkAssets(html, file, issues) {
 	}
 }
 
-function main() {
+async function main() {
 	if (!existsSync(DIST)) {
 		console.error('dist/ がありません。先に npm run build を実行してください。');
 		process.exit(1);
@@ -211,6 +361,7 @@ function main() {
 		expected: EXPECTED,
 		routes: [],
 	};
+	const { server, port } = await startDistServer();
 
 	if (site.lineUrl !== EXPECTED.lineUrl) {
 		issues.push(`site.ts の lineUrl が期待値と違います: ${site.lineUrl}`);
@@ -220,6 +371,9 @@ function main() {
 	}
 	if (site.email !== EXPECTED.email) {
 		issues.push(`site.ts の email が期待値と違います: ${site.email}`);
+	}
+	if (site.ogImagePath !== EXPECTED.ogImagePath) {
+		issues.push(`site.ts の ogImagePath が期待値と違います: ${site.ogImagePath}`);
 	}
 
 	for (const htmlFile of walkHtml(DIST)) {
@@ -248,6 +402,8 @@ function main() {
 		);
 
 		checkAssets(html, route.file, issues);
+		const ogReport = {};
+		await checkOpenGraph(html, route.route, issues, ogReport, port);
 
 		if (PLACEHOLDER_RE.test(html) && /href=["']#["']/.test(html)) {
 			issues.push(`${route.route}: href="#" があります`);
@@ -342,14 +498,16 @@ function main() {
 			mailtoHrefs: mailLinks.map((item) => ({ text: item.text, href: item.href })),
 			mockDecorativeCtas: mockCtas,
 			mockInteractiveButtons: mockButtons.map((item) => item.text),
+			og: ogReport.og,
 		});
 	}
 
-	console.log('=== Web QA Gate: link / CTA / contact URL ===');
+	console.log('=== Web QA Gate: link / CTA / contact URL / OGP ===');
 	console.log(`公式LINE: ${EXPECTED.lineUrl}`);
 	console.log(`mailto: ${EXPECTED.mailto}`);
 	console.log(`site.ts lineUrl: ${site.lineUrl}`);
 	console.log(`site.ts email: ${site.email}`);
+	console.log(`site.ts ogImagePath: ${site.ogImagePath}`);
 	console.log('');
 
 	let totalRealLinks = 0;
@@ -373,6 +531,15 @@ function main() {
 		for (const link of route.realHrefs) {
 			console.log(`  ${link.href}  (${link.text})`);
 		}
+		console.log('OGP:');
+		console.log(`  og:title  ${route.og?.title || '(なし)'}`);
+		console.log(`  og:description  ${route.og?.description || '(なし)'}`);
+		console.log(`  meta description  ${route.og?.metaDescription || '(なし)'}`);
+		console.log(`  twitter:description  ${route.og?.twitterDescription || '(なし)'}`);
+		console.log(`  og:image  ${route.og?.image || '(なし)'}`);
+		console.log(
+			`  og:image file  ${route.og?.imagePath || '(なし)'}  exists=${route.og?.imageExists ? 'yes' : 'no'}  http=${route.og?.imageStatus ?? 'n/a'}  size=${route.og?.imageSize ? `${route.og.imageSize.width}x${route.og.imageSize.height}` : 'n/a'}`,
+		);
 		if (route.mockDecorativeCtas.length) {
 			console.log('モック内の擬似CTA（非リンク装飾）:');
 			for (const text of route.mockDecorativeCtas) console.log(`  span.mock-lp-cta  "${text}"`);
@@ -388,13 +555,18 @@ function main() {
 	console.log(`検査したボタン総数: ${totalButtons}`);
 	console.log(`問題件数: ${issues.length}`);
 
+	server.close();
+
 	if (issues.length) {
 		console.error('\nQA FAILED');
 		for (const issue of issues) console.error(`- ${issue}`);
 		process.exit(1);
 	}
 
-	console.log('\nQA PASSED: 空href / href="#" / プレースホルダー / アンカー切れ / 主要URL不一致は 0 件');
+	console.log('\nQA PASSED: 空href / href="#" / プレースホルダー / アンカー切れ / 主要URL不一致 / OGP欠落 / og:image 取得失敗は 0 件');
 }
 
-main();
+main().catch((error) => {
+	console.error(error);
+	process.exit(1);
+});

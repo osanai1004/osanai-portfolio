@@ -4,8 +4,7 @@ import { SITE, type Locale } from '../site';
 export const ui = {
 	ja: {
 		'meta.title': `${SITE.nameJa}｜受託開発・Web制作`,
-		'meta.description':
-			'大手企業グループのテック事業会社で開発組織のリード、プロダクト推進、社内ICT統括を担当しながら、Web制作と業務アプリ開発を受託しています。要件定義から動く試作品、公開・保守まで対応します。',
+		'meta.description': 'Web制作・業務アプリ開発。要件整理から試作・公開まで一貫対応。',
 		'meta.ogAlt': `${SITE.nameJa}｜受託開発・Web制作のご相談`,
 		'nav.services': 'できること',
 		'nav.works': '実績',
@@ -222,7 +221,7 @@ export const ui = {
 	en: {
 		'meta.title': `${SITE.nameEn} | Contract development and web production`,
 		'meta.description':
-			'I lead development, product delivery, and internal ICT at a tech company within a major enterprise group, and independently take on web production and business app work. From requirements to a working mock, launch, and maintenance.',
+			'Web design & custom business apps. From discovery and prototypes to launch.',
 		'meta.ogAlt': `${SITE.nameEn} | Contract development and web production`,
 		'nav.services': 'Services',
 		'nav.works': 'Work',

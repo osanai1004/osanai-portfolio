@@ -22,7 +22,7 @@ export const SITE = {
 	/** GitHub ユーザー名（表示用・公開情報） */
 	githubUser: 'osanai1004', // pragma: allowlist secret
 	/** OGP（URL共有プレビュー）画像 */
-	ogImagePath: '/images/og.png',
+	ogImagePath: '/images/og-card-v2.png',
 	/** 公式LINE Basic ID */
 	lineId: '@631ybpaf',
 	/** 公式LINE（受託相談の主窓口）。友だち追加 URL */
