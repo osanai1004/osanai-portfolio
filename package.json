@@ -14,10 +14,10 @@
   },
   "dependencies": {
     "@fontsource/noto-sans-jp": "^5.3.2",
-    "astro": "^7.1.6"
+    "astro": "^7.5.2"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
+    "@astrojs/check": "^0.9.12",
     "typescript": "^6.0.3"
   }
 }
